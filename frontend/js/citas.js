@@ -354,7 +354,7 @@ function renderPanelResumenDia() {
         filas += `
             <div style="display:flex; justify-content:space-between; gap:10px; padding:6px 0; border-bottom:1px solid rgba(255,255,255,0.06);">
                 <span style="color:#93c5fd; font-weight:bold; min-width:70px;">${formatearRangoHora(c.hora, c.hora_fin)}</span>
-                <span style="flex:1; color:#e2e8f0;">${nombre}${c.motivo ? ` — <span style="opacity:0.7;">${c.motivo}</span>` : ""}</span>
+                <span style="flex:1; color:#e2e8f0;">${nombre}${c.motivo ? ` — <span style="opacity:0.7;">${escHTML(c.motivo)}</span>` : ""}</span>
             </div>
         `;
     });
@@ -951,7 +951,7 @@ async function renderSolicitudes() {
 
             ${telefonoPaciente ? `<p class="appt-motivo">📞 ${telefonoPaciente}</p>` : ""}
             ${emailPaciente ? `<p class="appt-motivo">✉️ ${emailPaciente}</p>` : ""}
-            ${s.motivo ? `<p class="appt-motivo">${s.motivo}</p>` : ""}
+            ${s.motivo ? `<p class="appt-motivo">${escHTML(s.motivo)}</p>` : ""}
 
             <div class="patient-actions">
                 <button type="button" class="btn-action" style="background:rgba(34,197,94,0.15); color:#22c55e; border-color:rgba(34,197,94,0.35);" onclick="aprobarSolicitud('${s.id}')">
@@ -1187,7 +1187,7 @@ function renderDetalleDiaSeleccionado(citasPorDia) {
                         ${formatearRangoHora(c.hora, c.hora_fin)}
                     </span>
                 </div>
-                ${c.motivo ? `<p class="appt-motivo">${c.motivo}</p>` : ""}
+                ${c.motivo ? `<p class="appt-motivo">${escHTML(c.motivo)}</p>` : ""}
                 <div class="patient-actions">
                     ${!cancelada ? `
                     <button type="button" class="btn-action" style="background:rgba(37,211,102,0.15); color:#25d366; border-color:rgba(37,211,102,0.35);" onclick="enviarWhatsAppRecordatorio('${c.id}', '${telefonoPaciente}', ${jsStringParaOnclick(nombre)}, '${c.fecha}', '${c.hora}')">
