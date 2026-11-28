@@ -1,3 +1,13 @@
+/* Protege textos que vienen de la base de datos antes de pintarlos como HTML */
+function escHTML(valor) {
+    return String(valor === undefined || valor === null ? "" : valor)
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;")
+        .replace(/'/g, "&#39;");
+}
+
 /* =============================================
     LISTA DE ESPERA | ClinicOS
     La secretaria agrega aquí a pacientes que quieren una fecha
@@ -56,11 +66,11 @@ function renderListaEspera() {
         div.innerHTML = `
             <div style="display:flex; justify-content:space-between; align-items:flex-start; gap:10px;">
                 <div>
-                    <div style="font-weight:bold;">${item.nombre}</div>
+                    <div style="font-weight:bold;">${escHTML(item.nombre)}</div>
                     <div style="font-size:13px; opacity:0.7; margin-top:2px;">📅 ${formatearFechaEspera(item.fecha_deseada)}</div>
-                    ${item.telefono ? `<div style="font-size:13px; opacity:0.7;">📞 ${item.telefono}</div>` : ""}
-                    <div style="font-size:13px; opacity:0.7;">✉️ ${item.email}</div>
-                    ${item.motivo ? `<div style="font-size:13px; opacity:0.7; margin-top:4px;">${item.motivo}</div>` : ""}
+                    ${item.telefono ? `<div style="font-size:13px; opacity:0.7;">📞 ${escHTML(item.telefono)}</div>` : ""}
+                    <div style="font-size:13px; opacity:0.7;">✉️ ${escHTML(item.email)}</div>
+                    ${item.motivo ? `<div style="font-size:13px; opacity:0.7; margin-top:4px;">${escHTML(item.motivo)}</div>` : ""}
                     <div style="margin-top:8px;">
                         <span class="appt-today-badge" style="${item.notificado
                             ? "background:rgba(34,197,94,0.15); color:#22c55e; border-color:rgba(34,197,94,0.3);"
