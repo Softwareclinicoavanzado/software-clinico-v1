@@ -1,3 +1,13 @@
+/* Protege textos que vienen de la base de datos antes de pintarlos como HTML */
+function escHTML(valor) {
+    return String(valor === undefined || valor === null ? "" : valor)
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;")
+        .replace(/'/g, "&#39;");
+}
+
 /* =============================================
     PACIENTES | ClinicOS (Cloud Edition - Direct Sync)
 ============================================= */
@@ -39,7 +49,7 @@ async function cargarAlergiasClinica() {
 function badgeAlergiaHTML(pacienteId) {
     const alergias = alergiasPorPaciente[pacienteId];
     if (!alergias || alergias.length === 0) return "";
-    const detalle = alergias.join(" · ").replace(/"/g, "&quot;");
+    const detalle = escHTML(alergias.join(" · "));
     return `<span class="patient-tag" style="background:rgba(239,68,68,0.28); color:#fecaca; border-color:rgba(239,68,68,0.6); font-weight:bold;" title="${detalle}">⚠️ ${detalle}</span>`;
 }
 
@@ -457,11 +467,11 @@ function render(data = pacientes) {
             <div class="patient-card-top">
                 <div class="patient-identity">
                     <div class="patient-avatar" style="background:${colorAvatar(p.nombre)}20; color:${colorAvatar(p.nombre)}; border-color:${colorAvatar(p.nombre)}40;">
-                        ${iniciales(p.nombre)}
+                        ${escHTML(iniciales(p.nombre))}
                     </div>
                     <div>
-                        <div class="patient-name">${p.nombre}</div>
-                        <div class="patient-dpi">DPI ${p.dpi || "S/D"}</div>
+                        <div class="patient-name">${escHTML(p.nombre)}</div>
+                        <div class="patient-dpi">DPI ${escHTML(p.dpi || "S/D")}</div>
                     </div>
                 </div>
                 <div class="card-export-group">
@@ -479,10 +489,10 @@ function render(data = pacientes) {
 
             <div class="patient-tags">
                 ${badgeAlergiaHTML(p.id)}
-                <span class="patient-tag">${edadTexto}</span>
-                <span class="patient-tag">${sexoTexto}</span>
-                <span class="patient-tag">${telTexto}</span>
-                <span class="patient-tag patient-tag-accent">${aseguradoraTexto}</span>
+                <span class="patient-tag">${escHTML(edadTexto)}</span>
+                <span class="patient-tag">${escHTML(sexoTexto)}</span>
+                <span class="patient-tag">${escHTML(telTexto)}</span>
+                <span class="patient-tag patient-tag-accent">${escHTML(aseguradoraTexto)}</span>
             </div>
 
             <div class="patient-actions">
