@@ -1,3 +1,13 @@
+/* Protege textos que vienen de la base de datos antes de pintarlos como HTML */
+function escHTML(valor) {
+    return String(valor === undefined || valor === null ? "" : valor)
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;")
+        .replace(/'/g, "&#39;");
+}
+
 /* =============================================
     HISTORIAL CLÍNICO PRO (SUPABASE DIRECTO)
 ============================================= */
@@ -104,9 +114,9 @@ function render() {
             <div class="note-card-top">
                 <div>
                     <span class="note-chip ${estilo.clase}">
-                        ${estilo.icono ? estilo.icono + " " : ""}${tipoTraducido}
+                        ${estilo.icono ? estilo.icono + " " : ""}${escHTML(tipoTraducido)}
                     </span>
-                    <div class="note-date">${h.fecha}</div>
+                    <div class="note-date">${escHTML(h.fecha)}</div>
                 </div>
                 <div style="display:flex; gap:6px;">
                     <button type="button" class="btn-ghost-icon" onclick="editarNota('${h.id}')" title="${t("historial_editar") || "Editar"}">
@@ -117,7 +127,7 @@ function render() {
                     </button>
                 </div>
             </div>
-            <p class="note-text">${h.texto}</p>
+            <p class="note-text">${escHTML(h.texto)}</p>
         `;
         listaHistorial.appendChild(div);
     });
