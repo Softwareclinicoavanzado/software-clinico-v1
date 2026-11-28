@@ -1,3 +1,13 @@
+/* Protege textos que vienen de la base de datos antes de pintarlos como HTML */
+function escHTML(valor) {
+    return String(valor === undefined || valor === null ? "" : valor)
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;")
+        .replace(/'/g, "&#39;");
+}
+
 /* =============================================
     AUDITORÍA | Vista y filtros de la pantalla auditoria.html
 ============================================= */
@@ -201,10 +211,10 @@ function renderAuditoria(data) {
             <div class="note-card-top">
                 <div class="patient-identity">
                     <div class="patient-avatar" style="background:${colorAvatar(r.usuario_nombre)}20; color:${colorAvatar(r.usuario_nombre)}; border-color:${colorAvatar(r.usuario_nombre)}40;">
-                        ${iniciales(r.usuario_nombre)}
+                        ${escHTML(iniciales(r.usuario_nombre))}
                     </div>
                     <div>
-                        <div class="patient-name">${r.usuario_nombre || "Usuario"}</div>
+                        <div class="patient-name">${escHTML(r.usuario_nombre || "Usuario")}</div>
                         <div class="patient-dpi">${formatearFechaHora(r.creado)}</div>
                     </div>
                 </div>
@@ -212,7 +222,7 @@ function renderAuditoria(data) {
             </div>
             <p class="note-text">
                 <strong style="color:#93c5fd;">${etiquetaEntidad(r.entidad)}</strong>
-                ${r.detalle ? " — " + r.detalle : ""}
+                ${r.detalle ? " — " + escHTML(r.detalle) : ""}
             </p>
         `;
         lista.appendChild(li);
