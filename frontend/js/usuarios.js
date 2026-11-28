@@ -1,3 +1,13 @@
+/* Protege textos que vienen de la base de datos antes de pintarlos como HTML */
+function escHTML(valor) {
+    return String(valor === undefined || valor === null ? "" : valor)
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;")
+        .replace(/'/g, "&#39;");
+}
+
 /* =============================================
     GESTIÓN DE USUARIOS | ClinicOS (Solo Admin)
 ============================================= */
@@ -97,14 +107,14 @@ async function cargarUsuarios() {
             <div class="staff-card-top">
                 <div class="patient-identity">
                     <div class="patient-avatar" style="background:${colorAvatar(u.nombre)}20; color:${colorAvatar(u.nombre)}; border-color:${colorAvatar(u.nombre)}40;">
-                        ${iniciales(u.nombre)}
+                        ${escHTML(iniciales(u.nombre))}
                     </div>
                     <div>
                         <div class="patient-name">
-                            ${u.nombre || "Sin nombre"}
+                            ${escHTML(u.nombre || "Sin nombre")}
                             ${inactivo ? `<span class="status-dot status-dot-inactive" title="${t("inactivo_tag")}"></span>` : `<span class="status-dot status-dot-active" title="${t("activo_tag")}"></span>`}
                         </div>
-                        <div class="patient-dpi">${u.email || "-"}</div>
+                        <div class="patient-dpi">${escHTML(u.email || "-")}</div>
                     </div>
                 </div>
                 <span class="role-badge ${claseBadgeRol(u.rol)}">${etiquetaRol(u.rol)}</span>
