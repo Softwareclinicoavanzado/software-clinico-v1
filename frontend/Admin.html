@@ -1,0 +1,198 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <title>ClinicOS | Panel de la plataforma</title>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="robots" content="noindex, nofollow">
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <style>
+    :root {
+      --bg-app: #05070c; --bg-panel: #0a0e17; --bg-elevated: #0f1420; --bg-elevated-2: #131a29;
+      --border-soft: rgba(148,163,184,0.09); --border-strong: rgba(148,163,184,0.22);
+      --text-primary: #f1f5f9; --text-secondary: #94a3b8; --text-muted: #64748b;
+      --accent: #3b82f6; --accent-2: #8b5cf6; --success: #22c55e; --warning: #f59e0b; --danger: #ef4444;
+    }
+    * { box-sizing: border-box; }
+    body { margin: 0; background: var(--bg-app); color: var(--text-primary); font-family: -apple-system, "Segoe UI", Roboto, Arial, sans-serif; font-size: 14px; }
+    .topbar { display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap; padding: 14px 24px; background: var(--bg-panel); border-bottom: 1px solid var(--border-soft); }
+    .brand { font-weight: 700; font-size: 17px; }
+    .brand small { display: block; font-weight: 400; font-size: 12px; color: var(--text-secondary); }
+    .top-actions { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; font-size: 13px; color: var(--text-secondary); }
+    main { max-width: 1280px; margin: 0 auto; padding: 22px 24px 60px; }
+    .cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(170px, 1fr)); gap: 12px; margin-bottom: 20px; }
+    .card { background: var(--bg-elevated); border: 1px solid var(--border-soft); border-radius: 12px; padding: 14px 16px; }
+    .card .num { font-size: 26px; font-weight: 700; }
+    .card .lbl { color: var(--text-secondary); font-size: 12px; margin-top: 2px; }
+    .card .sub { color: var(--text-muted); font-size: 11px; margin-top: 4px; }
+    .toolbar { display: flex; gap: 10px; flex-wrap: wrap; align-items: center; margin-bottom: 14px; }
+    input, select { background: var(--bg-elevated-2); color: var(--text-primary); border: 1px solid var(--border-strong); border-radius: 8px; padding: 9px 11px; font-size: 14px; font-family: inherit; }
+    input:focus, select:focus { outline: 2px solid var(--accent); outline-offset: 0; }
+    input[type="search"] { min-width: 240px; flex: 1; }
+    button { font-family: inherit; font-size: 13px; font-weight: 600; border-radius: 8px; padding: 9px 14px; border: 1px solid var(--border-strong); background: var(--bg-elevated-2); color: var(--text-primary); cursor: pointer; }
+    button:hover { border-color: var(--accent); }
+    button:disabled { opacity: .5; cursor: not-allowed; }
+    button.primary { background: linear-gradient(135deg, var(--accent), var(--accent-2)); border: none; }
+    button.danger { background: rgba(239,68,68,.15); border-color: rgba(239,68,68,.5); color: #fecaca; }
+    .tabla-wrap { overflow-x: auto; background: var(--bg-elevated); border: 1px solid var(--border-soft); border-radius: 12px; }
+    table { width: 100%; border-collapse: collapse; min-width: 980px; }
+    th { text-align: left; font-size: 11px; text-transform: uppercase; letter-spacing: .04em; color: var(--text-muted); padding: 11px 12px; border-bottom: 1px solid var(--border-strong); white-space: nowrap; }
+    td { padding: 11px 12px; border-bottom: 1px solid var(--border-soft); vertical-align: middle; }
+    tr:last-child td { border-bottom: none; }
+    .nombre { font-weight: 600; }
+    .muted { color: var(--text-secondary); font-size: 12px; }
+    .badge { display: inline-block; padding: 3px 9px; border-radius: 999px; font-size: 11px; font-weight: 700; }
+    .b-prueba { background: rgba(245,158,11,.16); color: #fcd34d; }
+    .b-activa { background: rgba(34,197,94,.16); color: #86efac; }
+    .b-suspendida { background: rgba(239,68,68,.16); color: #fca5a5; }
+    .urgente { color: #fca5a5; font-weight: 700; }
+    .vacio { padding: 36px; text-align: center; color: var(--text-secondary); }
+    .modal { position: fixed; inset: 0; background: rgba(0,0,0,.65); display: flex; align-items: flex-start; justify-content: center; padding: 30px 14px; overflow-y: auto; z-index: 50; }
+    .modal.hidden { display: none; }
+    .modal-box { background: var(--bg-panel); border: 1px solid var(--border-strong); border-radius: 14px; width: 100%; max-width: 560px; padding: 22px; }
+    .modal-box h2 { margin: 0 0 4px; font-size: 18px; }
+    .campo { margin: 12px 0; }
+    .campo label { display: block; font-size: 12px; color: var(--text-secondary); margin-bottom: 5px; }
+    .campo input, .campo select { width: 100%; }
+    .fila2 { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+    .acciones { display: flex; gap: 8px; flex-wrap: wrap; margin-top: 16px; }
+    .separador { border-top: 1px solid var(--border-soft); margin: 18px 0 12px; }
+    .usuarios-lista { margin: 8px 0 0; padding: 0; list-style: none; font-size: 13px; }
+    .usuarios-lista li { padding: 6px 0; border-bottom: 1px solid var(--border-soft); display: flex; justify-content: space-between; gap: 10px; }
+    .aviso { background: rgba(245,158,11,.1); border: 1px solid rgba(245,158,11,.35); color: #fcd34d; border-radius: 8px; padding: 9px 11px; font-size: 12px; margin-top: 10px; }
+    #toast { position: fixed; bottom: 20px; left: 50%; transform: translateX(-50%); background: var(--bg-elevated-2); border: 1px solid var(--border-strong); padding: 11px 18px; border-radius: 10px; z-index: 99; max-width: 92vw; display: none; }
+    #toast.error { border-color: var(--danger); color: #fecaca; }
+    #toast.ok { border-color: var(--success); color: #bbf7d0; }
+    #bloqueo { display: none; padding: 60px 24px; text-align: center; color: var(--text-secondary); }
+  </style>
+</head>
+<body>
+
+  <div class="topbar">
+    <div class="brand">ClinicOS · Panel de la plataforma<small>Solo para el dueño. No aparece en el menú de las clínicas.</small></div>
+    <div class="top-actions">
+      <span id="quien"></span>
+      <a href="dashboard.html" style="color:var(--accent);">← Volver al software</a>
+      <button id="btnSalir">Cerrar sesión</button>
+    </div>
+  </div>
+
+  <div id="bloqueo"></div>
+
+  <main id="contenido">
+    <section class="cards" id="resumen"></section>
+
+    <section class="toolbar">
+      <input type="search" id="buscar" placeholder="Buscar por nombre, id o correo del administrador…">
+      <select id="filtroEstado">
+        <option value="">Todos los estados</option>
+        <option value="prueba">En prueba</option>
+        <option value="activa">Activas</option>
+        <option value="suspendida">Suspendidas</option>
+      </select>
+      <select id="filtroPlan">
+        <option value="">Todos los planes</option>
+        <option value="esencial">Esencial</option>
+        <option value="profesional">Profesional</option>
+        <option value="equipo">Equipo</option>
+        <option value="hospital">Hospital</option>
+      </select>
+      <button id="btnActualizar">↻ Actualizar</button>
+      <button class="primary" id="btnNueva">+ Nueva clínica</button>
+    </section>
+
+    <div class="tabla-wrap">
+      <table>
+        <thead>
+          <tr>
+            <th>Clínica</th><th>Plan</th><th>Región</th><th>Estado</th><th>Prueba</th>
+            <th>Usuarios</th><th>Pacientes</th><th>Citas</th><th>Administrador</th><th>Creada</th><th></th>
+          </tr>
+        </thead>
+        <tbody id="filas"></tbody>
+      </table>
+    </div>
+  </main>
+
+  <!-- Gestionar una clínica -->
+  <div class="modal hidden" id="modalGestionar">
+    <div class="modal-box">
+      <h2 id="gTitulo"></h2>
+      <div class="muted" id="gSub"></div>
+
+      <div class="campo"><label for="gNombre">Nombre de la clínica</label><input id="gNombre" maxlength="120"></div>
+      <div class="fila2">
+        <div class="campo"><label for="gPlan">Plan</label>
+          <select id="gPlan">
+            <option value="esencial">Esencial</option><option value="profesional">Profesional</option>
+            <option value="equipo">Equipo</option><option value="hospital">Hospital</option>
+          </select></div>
+        <div class="campo"><label for="gRegion">Región</label>
+          <select id="gRegion">
+            <option value="latam">LatAm</option><option value="usa">USA</option><option value="europa">Europa</option>
+          </select></div>
+      </div>
+      <div class="fila2">
+        <div class="campo"><label for="gEstado">Estado de la cuenta</label>
+          <select id="gEstado">
+            <option value="prueba">En prueba</option><option value="activa">Activa (paga)</option><option value="suspendida">Suspendida</option>
+          </select></div>
+        <div class="campo"><label for="gVence">Vence la prueba</label><input type="date" id="gVence"></div>
+      </div>
+      <div class="aviso" id="gAviso" style="display:none;"></div>
+      <div class="acciones">
+        <button class="primary" id="gGuardar">Guardar cambios</button>
+        <button id="gCerrar">Cerrar</button>
+      </div>
+
+      <div class="separador"></div>
+      <div class="muted">Extender prueba (suma días a partir de hoy o del vencimiento, lo que sea más tarde):</div>
+      <div class="acciones" style="margin-top:8px;">
+        <button data-extender="7">+7 días</button>
+        <button data-extender="14">+14 días</button>
+        <button data-extender="20">+20 días</button>
+      </div>
+
+      <div class="separador"></div>
+      <div class="muted">Usuarios de esta clínica</div>
+      <ul class="usuarios-lista" id="gUsuarios"><li>Cargando…</li></ul>
+    </div>
+  </div>
+
+  <!-- Nueva clínica -->
+  <div class="modal hidden" id="modalNueva">
+    <div class="modal-box">
+      <h2>Nueva clínica</h2>
+      <div class="muted">Se crea la clínica y su administrador. Al administrador le llega un correo para activar su cuenta.</div>
+      <div class="campo"><label for="nNombre">Nombre de la clínica</label><input id="nNombre" maxlength="120"></div>
+      <div class="fila2">
+        <div class="campo"><label for="nAdminNombre">Nombre del administrador</label><input id="nAdminNombre" maxlength="120"></div>
+        <div class="campo"><label for="nAdminEmail">Correo del administrador</label><input id="nAdminEmail" type="email" maxlength="200"></div>
+      </div>
+      <div class="fila2">
+        <div class="campo"><label for="nPais">País</label><select id="nPais"></select></div>
+        <div class="campo"><label for="nEstado">Estado inicial</label>
+          <select id="nEstado"><option value="prueba">En prueba (20 días)</option><option value="activa">Activa (ya paga)</option></select></div>
+      </div>
+      <div class="fila2">
+        <div class="campo"><label for="nPlan">Plan</label>
+          <select id="nPlan">
+            <option value="esencial">Esencial</option><option value="profesional" selected>Profesional</option>
+            <option value="equipo">Equipo</option><option value="hospital">Hospital</option>
+          </select></div>
+        <div class="campo"><label for="nRegion">Región</label>
+          <select id="nRegion"><option value="latam">LatAm</option><option value="usa">USA</option><option value="europa">Europa</option></select></div>
+      </div>
+      <div class="acciones">
+        <button class="primary" id="nCrear">Crear clínica</button>
+        <button id="nCerrar">Cancelar</button>
+      </div>
+    </div>
+  </div>
+
+  <div id="toast"></div>
+
+  <script src="js/storage.js"></script>
+  <script src="js/admin.js"></script>
+</body>
+</html>
