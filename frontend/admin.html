@@ -72,6 +72,15 @@
     li { margin: 4px 0; }
     .svc-acciones { display: flex; gap: 10px; align-items: center; flex-wrap: wrap; margin-top: 10px; }
     .enlace { font-size: 13px; }
+    .switch { position: relative; display: inline-flex; align-items: center; gap: 10px; cursor: pointer; }
+    .switch input { position: absolute; opacity: 0; width: 0; height: 0; }
+    .slider { position: relative; width: 42px; height: 24px; flex: none; background: var(--bg-elevated-2); border: 1px solid var(--border-strong); border-radius: 999px; transition: .2s; }
+    .slider::after { content: ""; position: absolute; top: 2px; left: 2px; width: 18px; height: 18px; border-radius: 50%; background: #cbd5e1; transition: .2s; }
+    .switch input:checked + .slider { background: rgba(34,197,94,.35); border-color: var(--success); }
+    .switch input:checked + .slider::after { transform: translateX(18px); background: #86efac; }
+    .switch input:focus-visible + .slider { outline: 2px solid var(--accent); }
+    .switch input:disabled + .slider { opacity: .5; cursor: not-allowed; }
+    .switch-txt { font-size: 13px; font-weight: 600; }
     .guia { background: var(--bg-elevated); border: 1px solid var(--border-soft); border-radius: 12px; padding: 14px 18px; margin-bottom: 18px; }
     .guia h3 { margin: 0 0 6px; font-size: 15px; }
     .modal { position: fixed; inset: 0; background: rgba(0,0,0,.65); display: flex; align-items: flex-start; justify-content: center; padding: 30px 14px; overflow-y: auto; z-index: 50; }
