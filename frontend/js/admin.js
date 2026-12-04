@@ -510,10 +510,7 @@
           <ol>${s.pasos.map((p) => `<li>${esc(p)}</li>`).join("")}</ol>
         </details>
         <div class="svc-acciones">
-          <select data-servicio="${esc(s.id)}" ${serviciosDisponibles ? "" : "disabled"}>
-            <option value="gratis"${plan === "gratis" ? " selected" : ""}>${esc(s.etiquetas.gratis)}</option>
-            <option value="pago"${plan === "pago" ? " selected" : ""}>${esc(s.etiquetas.pago)}</option>
-          </select>
+          <label class="switch"><input type="checkbox" data-servicio="${esc(s.id)}"${plan === "pago" ? " checked" : ""}${serviciosDisponibles ? "" : " disabled"}><span class="slider"></span><span class="switch-txt">${esc(s.etiquetas[plan])}</span></label>
           ${s.enlaces.map((l) => `<a class="enlace" href="${esc(l.u)}" target="_blank" rel="noopener noreferrer">${esc(l.t)} ↗</a>`).join("")}
         </div>
       </div>`;
@@ -521,8 +518,21 @@
     cont.innerHTML = html;
   }
 
+  // El interruptor solo MARCA el servicio en tu panel; el pago se hace en la página del servicio.
+  function cambiarServicio(caja) {
+    const id = caja.getAttribute("data-servicio");
+    const def = SERVICIOS_CATALOGO.find((x) => x.id === id);
+    const plan = caja.checked ? "pago" : "gratis";
+    if (plan === "pago" && def &&
+        !confirm(`Esto solo marca «${def.nombre}» como «${def.etiquetas.pago}» en tu panel.\n\nEl pago se hace en la página del servicio. ¿Ya lo activaste?`)) {
+      caja.checked = false;
+      return;
+    }
+    guardarServicio(id, plan);
+  }
+
   async function guardarServicio(id, plan) {
-    if (ocupado) return;
+    if (ocupado) { pintarServicios(); return; }
     ocupado = true;
     try {
       const resp = await llamar("servicio_guardar", { id, plan });
@@ -855,8 +865,8 @@
       if (b) cambiarVista(b.getAttribute("data-ir"));
     });
     $("servicios").addEventListener("change", (e) => {
-      const s = e.target.closest("select[data-servicio]");
-      if (s) guardarServicio(s.getAttribute("data-servicio"), s.value);
+      const s = e.target.closest("input[data-servicio]");
+      if (s) cambiarServicio(s);
     });
 
     $("buscar").addEventListener("input", pintarFilas);
