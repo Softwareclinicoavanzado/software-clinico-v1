@@ -15,11 +15,19 @@
     }
     * { box-sizing: border-box; }
     body { margin: 0; background: var(--bg-app); color: var(--text-primary); font-family: -apple-system, "Segoe UI", Roboto, Arial, sans-serif; font-size: 14px; }
+    a { color: var(--accent); }
     .topbar { display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap; padding: 14px 24px; background: var(--bg-panel); border-bottom: 1px solid var(--border-soft); }
     .brand { font-weight: 700; font-size: 17px; }
     .brand small { display: block; font-weight: 400; font-size: 12px; color: var(--text-secondary); }
     .top-actions { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; font-size: 13px; color: var(--text-secondary); }
-    main { max-width: 1280px; margin: 0 auto; padding: 22px 24px 60px; }
+    main { max-width: 1280px; margin: 0 auto; padding: 18px 24px 60px; }
+    .banner { display: none; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap; border-radius: 10px; padding: 11px 14px; margin-bottom: 14px; font-size: 13px; }
+    .banner-danger { background: rgba(239,68,68,.12); border: 1px solid rgba(239,68,68,.5); color: #fecaca; }
+    .banner-warn { background: rgba(245,158,11,.1); border: 1px solid rgba(245,158,11,.4); color: #fcd34d; }
+    .tabs { display: flex; gap: 6px; flex-wrap: wrap; margin-bottom: 18px; border-bottom: 1px solid var(--border-soft); }
+    .tab { background: none; border: none; border-bottom: 2px solid transparent; border-radius: 0; padding: 10px 14px; color: var(--text-secondary); font-size: 14px; font-weight: 600; }
+    .tab:hover { border-color: var(--border-strong); }
+    .tab.activa { color: var(--text-primary); border-bottom-color: var(--accent); }
     .cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(170px, 1fr)); gap: 12px; margin-bottom: 20px; }
     .card { background: var(--bg-elevated); border: 1px solid var(--border-soft); border-radius: 12px; padding: 14px 16px; }
     .card .num { font-size: 26px; font-weight: 700; }
@@ -33,7 +41,6 @@
     button:hover { border-color: var(--accent); }
     button:disabled { opacity: .5; cursor: not-allowed; }
     button.primary { background: linear-gradient(135deg, var(--accent), var(--accent-2)); border: none; }
-    button.danger { background: rgba(239,68,68,.15); border-color: rgba(239,68,68,.5); color: #fecaca; }
     .tabla-wrap { overflow-x: auto; background: var(--bg-elevated); border: 1px solid var(--border-soft); border-radius: 12px; }
     table { width: 100%; border-collapse: collapse; min-width: 980px; }
     th { text-align: left; font-size: 11px; text-transform: uppercase; letter-spacing: .04em; color: var(--text-muted); padding: 11px 12px; border-bottom: 1px solid var(--border-strong); white-space: nowrap; }
@@ -47,9 +54,29 @@
     .b-suspendida { background: rgba(239,68,68,.16); color: #fca5a5; }
     .urgente { color: #fca5a5; font-weight: 700; }
     .vacio { padding: 36px; text-align: center; color: var(--text-secondary); }
+    .pill { display: inline-block; padding: 3px 9px; border-radius: 999px; font-size: 11px; font-weight: 700; white-space: nowrap; }
+    .pill-ok { background: rgba(34,197,94,.16); color: #86efac; }
+    .pill-gratis { background: rgba(148,163,184,.16); color: #cbd5e1; }
+    .svc-grid, .opciones { display: grid; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); gap: 14px; }
+    .opciones { margin-top: 16px; }
+    .svc-card, .opcion { background: var(--bg-elevated); border: 1px solid var(--border-soft); border-radius: 12px; padding: 16px; }
+    .svc-card.opcional { opacity: .85; }
+    .opcion.recomendada { border-color: rgba(34,197,94,.5); }
+    .svc-head { display: flex; justify-content: space-between; gap: 10px; align-items: flex-start; margin-bottom: 8px; }
+    .svc-titulo, .opcion-titulo { font-weight: 700; font-size: 15px; }
+    .svc-linea { color: var(--text-secondary); font-size: 13px; margin: 5px 0; }
+    .svc-cuando { font-size: 13px; margin: 8px 0; }
+    details { margin: 8px 0; }
+    summary { cursor: pointer; color: var(--accent); font-size: 13px; }
+    ol { margin: 8px 0 8px 18px; padding: 0; font-size: 13px; color: var(--text-secondary); }
+    li { margin: 4px 0; }
+    .svc-acciones { display: flex; gap: 10px; align-items: center; flex-wrap: wrap; margin-top: 10px; }
+    .enlace { font-size: 13px; }
+    .guia { background: var(--bg-elevated); border: 1px solid var(--border-soft); border-radius: 12px; padding: 14px 18px; margin-bottom: 18px; }
+    .guia h3 { margin: 0 0 6px; font-size: 15px; }
     .modal { position: fixed; inset: 0; background: rgba(0,0,0,.65); display: flex; align-items: flex-start; justify-content: center; padding: 30px 14px; overflow-y: auto; z-index: 50; }
     .modal.hidden { display: none; }
-    .modal-box { background: var(--bg-panel); border: 1px solid var(--border-strong); border-radius: 14px; width: 100%; max-width: 560px; padding: 22px; }
+    .modal-box { background: var(--bg-panel); border: 1px solid var(--border-strong); border-radius: 14px; width: 100%; max-width: 600px; padding: 22px; }
     .modal-box h2 { margin: 0 0 4px; font-size: 18px; }
     .campo { margin: 12px 0; }
     .campo label { display: block; font-size: 12px; color: var(--text-secondary); margin-bottom: 5px; }
@@ -60,6 +87,7 @@
     .usuarios-lista { margin: 8px 0 0; padding: 0; list-style: none; font-size: 13px; }
     .usuarios-lista li { padding: 6px 0; border-bottom: 1px solid var(--border-soft); display: flex; justify-content: space-between; gap: 10px; }
     .aviso { background: rgba(245,158,11,.1); border: 1px solid rgba(245,158,11,.35); color: #fcd34d; border-radius: 8px; padding: 9px 11px; font-size: 12px; margin-top: 10px; }
+    .subtitulo { font-weight: 700; margin-bottom: 2px; }
     #toast { position: fixed; bottom: 20px; left: 50%; transform: translateX(-50%); background: var(--bg-elevated-2); border: 1px solid var(--border-strong); padding: 11px 18px; border-radius: 10px; z-index: 99; max-width: 92vw; display: none; }
     #toast.error { border-color: var(--danger); color: #fecaca; }
     #toast.ok { border-color: var(--success); color: #bbf7d0; }
@@ -72,7 +100,7 @@
     <div class="brand">ClinicOS · Panel de la plataforma<small>Solo para el dueño. No aparece en el menú de las clínicas.</small></div>
     <div class="top-actions">
       <span id="quien"></span>
-      <a href="dashboard.html" style="color:var(--accent);">← Volver al software</a>
+      <a href="dashboard.html">← Volver al software</a>
       <button id="btnSalir">Cerrar sesión</button>
     </div>
   </div>
@@ -80,37 +108,74 @@
   <div id="bloqueo"></div>
 
   <main id="contenido">
-    <section class="cards" id="resumen"></section>
+    <div id="banner" class="banner"></div>
 
-    <section class="toolbar">
-      <input type="search" id="buscar" placeholder="Buscar por nombre, id o correo del administrador…">
-      <select id="filtroEstado">
-        <option value="">Todos los estados</option>
-        <option value="prueba">En prueba</option>
-        <option value="activa">Activas</option>
-        <option value="suspendida">Suspendidas</option>
-      </select>
-      <select id="filtroPlan">
-        <option value="">Todos los planes</option>
-        <option value="esencial">Esencial</option>
-        <option value="profesional">Profesional</option>
-        <option value="equipo">Equipo</option>
-        <option value="hospital">Hospital</option>
-      </select>
-      <button id="btnActualizar">↻ Actualizar</button>
-      <button class="primary" id="btnNueva">+ Nueva clínica</button>
-    </section>
+    <nav class="tabs">
+      <button class="tab activa" id="tab-clinicas" data-vista="clinicas">Clínicas</button>
+      <button class="tab" id="tab-servicios" data-vista="servicios">Mis servicios</button>
+      <button class="tab" id="tab-cobros" data-vista="cobros">Cobrar por país</button>
+    </nav>
 
-    <div class="tabla-wrap">
-      <table>
-        <thead>
-          <tr>
-            <th>Clínica</th><th>Plan</th><th>Región</th><th>Estado</th><th>Prueba</th>
-            <th>Usuarios</th><th>Pacientes</th><th>Citas</th><th>Administrador</th><th>Creada</th><th></th>
-          </tr>
-        </thead>
-        <tbody id="filas"></tbody>
-      </table>
+    <!-- ===== Clínicas ===== -->
+    <div id="vista-clinicas">
+      <section class="cards" id="resumen"></section>
+
+      <section class="toolbar">
+        <input type="search" id="buscar" placeholder="Buscar por nombre, id o correo del administrador…">
+        <select id="filtroEstado">
+          <option value="">Todos los estados</option>
+          <option value="prueba">En prueba</option>
+          <option value="activa">Activas</option>
+          <option value="suspendida">Suspendidas</option>
+        </select>
+        <select id="filtroPlan">
+          <option value="">Todos los planes</option>
+          <option value="esencial">Esencial</option>
+          <option value="profesional">Profesional</option>
+          <option value="equipo">Equipo</option>
+          <option value="hospital">Hospital</option>
+        </select>
+        <button id="btnActualizar">↻ Actualizar</button>
+        <button class="primary" id="btnNueva">+ Nueva clínica</button>
+      </section>
+
+      <div class="tabla-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Clínica</th><th>Plan</th><th>Región</th><th>Estado</th><th>Vigencia (prueba / pago)</th>
+              <th>Usuarios</th><th>Pacientes</th><th>Citas</th><th>Administrador</th><th>Creada</th><th></th>
+            </tr>
+          </thead>
+          <tbody id="filas"></tbody>
+        </table>
+      </div>
+    </div>
+
+    <!-- ===== Mis servicios ===== -->
+    <div id="vista-servicios" style="display:none;">
+      <div class="muted" style="margin-bottom:14px;">Aquí llevas la cuenta de TUS servicios: en qué plan está cada uno, cuánto cuesta pasarlo a pago y cuándo conviene. El panel no paga por ti: te avisa, te lleva a cada página y recuerda lo que ya activaste.</div>
+      <div id="servicios"></div>
+    </div>
+
+    <!-- ===== Cobrar por país ===== -->
+    <div id="vista-cobros" style="display:none;">
+      <div class="guia">
+        <h3>Cómo pasar a un cliente de prueba a pago</h3>
+        <ol>
+          <li>El cliente elige su plan y cómo quiere pagar.</li>
+          <li>Le cobras con la opción recomendada para su país (abajo).</li>
+          <li>Registras el pago: <strong>Clínicas → Gestionar → Registrar pago</strong>. La clínica queda <strong>Activa</strong> hasta la fecha que corresponde.</li>
+          <li>Si es tu primer cliente que paga: activa Supabase Pro (pestaña «Mis servicios»; el panel te lo recuerda arriba).</li>
+          <li>Planes Equipo y Hospital: registra aparte el pago de instalación.</li>
+        </ol>
+        <div class="muted">El panel te marca en rojo los pagos vencidos o por vencer. No suspende solo: tú decides.</div>
+      </div>
+      <div class="campo" style="max-width:320px;">
+        <label for="cPais">País del cliente</label>
+        <select id="cPais"></select>
+      </div>
+      <div id="cResultado"></div>
     </div>
   </main>
 
@@ -139,11 +204,51 @@
           </select></div>
         <div class="campo"><label for="gVence">Vence la prueba</label><input type="date" id="gVence"></div>
       </div>
+      <div class="campo"><label for="gPagaHasta">Paga hasta (solo para corregir; normalmente se llena al registrar un pago)</label><input type="date" id="gPagaHasta"></div>
       <div class="aviso" id="gAviso" style="display:none;"></div>
       <div class="acciones">
         <button class="primary" id="gGuardar">Guardar cambios</button>
         <button id="gCerrar">Cerrar</button>
       </div>
+
+      <div class="separador"></div>
+      <div class="subtitulo">Registrar pago</div>
+      <div class="muted">Cuando el cliente te pague, regístralo aquí. La clínica queda activa hasta la fecha que corresponde.</div>
+      <div class="fila2">
+        <div class="campo"><label for="pConcepto">Qué pagó</label>
+          <select id="pConcepto">
+            <option value="suscripcion">Suscripción (mensualidad o más meses)</option>
+            <option value="instalacion">Instalación (pago único)</option>
+          </select></div>
+        <div class="campo"><label for="pMeses">Meses que cubre</label>
+          <select id="pMeses">
+            <option value="1">1 mes</option><option value="3">3 meses</option>
+            <option value="6">6 meses</option><option value="12">12 meses (plan anual)</option>
+          </select></div>
+      </div>
+      <div class="fila2">
+        <div class="campo"><label for="pMonto">Monto recibido</label><input id="pMonto" type="number" min="0" step="0.01"></div>
+        <div class="campo"><label for="pMoneda">Moneda</label>
+          <select id="pMoneda">
+            <option value="USD">USD</option><option value="EUR">EUR</option><option value="GTQ">GTQ</option>
+            <option value="MXN">MXN</option><option value="COP">COP</option>
+          </select></div>
+      </div>
+      <div class="muted" id="pSugerido"></div>
+      <div class="fila2">
+        <div class="campo"><label for="pMetodo">Cómo pagó</label>
+          <select id="pMetodo">
+            <option value="transferencia">Transferencia</option><option value="deposito">Depósito</option>
+            <option value="enlace_pago">Enlace de pago</option><option value="tarjeta">Tarjeta</option>
+            <option value="efectivo">Efectivo</option><option value="otro">Otro</option>
+          </select></div>
+        <div class="campo"><label for="pRef">Referencia o comprobante (opcional)</label><input id="pRef" maxlength="120"></div>
+      </div>
+      <div class="campo"><label for="pNota">Nota (opcional)</label><input id="pNota" maxlength="300"></div>
+      <div class="aviso" id="pVista"></div>
+      <div class="acciones"><button class="primary" id="pRegistrar">Registrar pago</button></div>
+      <div class="muted" style="margin-top:12px;">Pagos anteriores</div>
+      <ul class="usuarios-lista" id="pHistorial"><li>Cargando…</li></ul>
 
       <div class="separador"></div>
       <div class="muted">Extender prueba (suma días a partir de hoy o del vencimiento, lo que sea más tarde):</div>
