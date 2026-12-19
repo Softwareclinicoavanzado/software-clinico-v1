@@ -38,6 +38,7 @@
             desactivada: "Tu cuenta ha sido desactivada. Contacta al administrador.",
             suspendida: "Tu período de prueba terminó o la cuenta de tu clínica está suspendida. Contacta al equipo de ClinicOS para activarla.",
             sin_clinica: "No se encontró la clínica de tu cuenta. Contacta al administrador.",
+            error_servidor: "El servidor rechazó el ingreso.",
             conexion: "No se pudo conectar. Revisa tu internet e inténtalo de nuevo.",
             gate_titulo: "Selecciona tu idioma",
             gate_sub: "Puedes cambiarlo en cualquier momento.",
@@ -68,6 +69,7 @@
             desactivada: "Your account has been deactivated. Contact the administrator.",
             suspendida: "Your trial has ended or your clinic's account is suspended. Contact the ClinicOS team to activate it.",
             sin_clinica: "Your account's clinic could not be found. Contact the administrator.",
+            error_servidor: "The server rejected the sign-in.",
             conexion: "Could not connect. Check your internet and try again.",
             gate_titulo: "Select your language",
             gate_sub: "You can change it at any time.",
@@ -98,6 +100,7 @@
             desactivada: "Votre compte a été désactivé. Contactez l'administrateur.",
             suspendida: "Votre période d'essai est terminée ou le compte de votre clinique est suspendu. Contactez l'équipe ClinicOS pour l'activer.",
             sin_clinica: "La clinique de votre compte est introuvable. Contactez l'administrateur.",
+            error_servidor: "Le serveur a refusé la connexion.",
             conexion: "Connexion impossible. Vérifiez votre internet et réessayez.",
             gate_titulo: "Choisissez votre langue",
             gate_sub: "Vous pouvez la modifier à tout moment.",
@@ -239,6 +242,13 @@
         return d && d.data ? d.data : null;
     }
 
+    /* Texto técnico corto del error real, para poder diagnosticar con una captura */
+    function detalle(err) {
+        if (!err) return "";
+        const partes = [err.status, err.code, err.message].filter(Boolean);
+        return partes.length ? " [" + partes.join(" · ").slice(0, 160) + "]" : "";
+    }
+
     async function iniciarSesion(ev) {
         ev.preventDefault();
         avisoInicial = null;
@@ -259,7 +269,9 @@
             if (login.error || !login.data || !login.data.user) {
                 const err = login.error || {};
                 const sinRed = err.name === "AuthRetryableFetchError" || /failed to fetch|network/i.test(err.message || "");
-                showError(t(sinRed ? "conexion" : "credenciales"));
+                const malaClave = err.code === "invalid_credentials" || /invalid login credentials/i.test(err.message || "");
+                if (malaClave) showError(t("credenciales"));
+                else showError(t(sinRed ? "conexion" : "error_servidor") + detalle(err));
                 return;
             }
             const user = login.data.user;
@@ -271,6 +283,12 @@
                 .eq("id", user.id)
                 .maybeSingle();
             const perfil = p && p.data;
+
+            if (p && p.error) {
+                await cerrarYMostrar("error_servidor");
+                errorBox.textContent += detalle(p.error);
+                return;
+            }
 
             if (!perfil) { await cerrarYMostrar("sin_perfil"); return; }
             if (perfil.activo === false) { await cerrarYMostrar("desactivada"); return; }
@@ -296,7 +314,7 @@
             window.location.href = "dashboard.html";
         } catch (e) {
             console.error("Error al iniciar sesión:", e);
-            showError(t("conexion"));
+            showError(t("conexion") + detalle(e));
         } finally {
             if (!redirigiendo) setLoading(false);
         }
