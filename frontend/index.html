@@ -4,18 +4,26 @@
   <meta charset="UTF-8">
   <title>ClinicOS | Login</title>
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="theme-color" content="#070b14">
+  <meta name="theme-color" content="#060a14">
   <meta name="color-scheme" content="dark">
   <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Playfair+Display:wght@500;600;700&display=swap" rel="stylesheet">
   <style>
     :root {
-      --bg: #070b14;
-      --border: rgba(148, 163, 184, .18);
-      --text: #e6edf7;
-      --muted: #8b9ab4;
-      --accent: #3b82f6;
-      --accent-2: #6366f1;
-      --danger: #f87171;
+      --bg: #060a14;
+      --panel: #0a1121;
+      --border: rgba(201, 169, 106, .16);
+      --hair: rgba(174, 183, 200, .16);
+      --text: #f5f0e6;
+      --muted: #9aa6bd;
+      --accent: #c9a96a;
+      --accent-2: #a88a4e;
+      --accent-hi: #e3cc98;
+      --on-accent: #0b1020;
+      --danger: #fb8a8a;
+      --serif: 'Playfair Display', Georgia, 'Times New Roman', serif;
     }
     * { box-sizing: border-box; margin: 0; padding: 0; }
     html, body { min-height: 100%; }
@@ -27,193 +35,192 @@
       line-height: 1.5;
     }
     button, input { font: inherit; color: inherit; }
-    button:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+    button:focus-visible, input:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+    ::selection { background: rgba(201,169,106,.35); color: #fff; }
 
-    .lg-shell {
-      min-height: 100vh;
-      display: grid;
-      grid-template-columns: minmax(0, 1.05fr) minmax(0, 1fr);
-    }
+    .lg-shell { min-height: 100vh; display: grid; grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr); }
 
     /* ---------- Panel de marca (izquierda) ---------- */
     .lg-brand {
-      position: relative;
-      display: flex;
-      flex-direction: column;
-      justify-content: space-between;
-      padding: 48px 64px;
-      overflow: hidden;
-      border-right: 1px solid var(--border);
+      position: relative; display: flex; flex-direction: column; justify-content: space-between;
+      padding: 52px 72px; overflow: hidden; border-right: 1px solid var(--border);
       background:
-        radial-gradient(800px 480px at 0% 0%, rgba(59, 130, 246, .30), transparent 62%),
-        radial-gradient(700px 520px at 100% 100%, rgba(99, 102, 241, .26), transparent 60%),
-        linear-gradient(165deg, #0b1429 0%, #070b14 100%);
+        radial-gradient(760px 520px at 0% 0%, rgba(201,169,106,.20), transparent 62%),
+        radial-gradient(700px 560px at 100% 100%, rgba(40,72,130,.55), transparent 62%),
+        linear-gradient(165deg, #0c1833 0%, #060a14 100%);
     }
-    .lg-logo { display: flex; align-items: center; gap: 12px; }
+    .lg-brand::before {
+      content: ""; position: absolute; inset: 0; pointer-events: none; opacity: .5;
+      background: repeating-linear-gradient(115deg, transparent 0 46px, rgba(201,169,106,.045) 46px 47px);
+    }
+    .lg-brand::after {
+      content: ""; position: absolute; inset: 26px; pointer-events: none;
+      border: 1px solid rgba(201,169,106,.14); border-radius: 22px;
+    }
+    .lg-brand > * { position: relative; z-index: 1; }
+    .lg-logo { display: flex; align-items: center; gap: 14px; }
     .lg-logo-mark {
-      width: 40px; height: 40px; border-radius: 12px;
-      display: grid; place-items: center;
-      background: linear-gradient(135deg, var(--accent), var(--accent-2));
-      box-shadow: 0 8px 24px rgba(59, 130, 246, .35);
+      width: 44px; height: 44px; border-radius: 13px; display: grid; place-items: center;
+      background: linear-gradient(135deg, #e8d3a0, #b8975a);
+      box-shadow: 0 10px 28px rgba(201,169,106,.38), inset 0 1px 0 rgba(255,255,255,.45);
     }
-    .lg-logo-mark svg { width: 20px; height: 20px; }
-    .lg-logo-name { font-size: 20px; font-weight: 700; letter-spacing: -.01em; }
-    .lg-brand-body { max-width: 460px; }
+    .lg-logo-mark svg { width: 22px; height: 22px; stroke: var(--on-accent); }
+    .lg-logo-name { font-family: var(--serif); font-size: 24px; font-weight: 600; letter-spacing: .02em; }
+    .lg-brand-body { max-width: 480px; }
     .lg-brand-body h2 {
-      font-size: 40px; line-height: 1.1; font-weight: 700;
-      letter-spacing: -.025em; margin-bottom: 14px;
+      font-family: var(--serif); font-size: 48px; line-height: 1.08; font-weight: 600;
+      letter-spacing: -.01em; margin-bottom: 18px;
+      background: linear-gradient(180deg, #fbf4e2 0%, #e3cc98 100%);
+      -webkit-background-clip: text; background-clip: text; -webkit-text-fill-color: transparent;
     }
-    .lg-brand-body p { color: var(--muted); font-size: 16px; margin-bottom: 32px; }
-    .lg-features { list-style: none; display: grid; gap: 16px; }
-    .lg-features li { display: flex; align-items: center; gap: 14px; font-size: 15px; color: #cbd5e6; }
+    .lg-brand-body h2::before {
+      content: ""; display: block; width: 56px; height: 2px; margin-bottom: 26px;
+      background: linear-gradient(90deg, var(--accent), transparent);
+    }
+    .lg-brand-body p { color: var(--muted); font-size: 16.5px; margin-bottom: 38px; max-width: 420px; }
+    .lg-features { list-style: none; display: grid; gap: 18px; }
+    .lg-features li { display: flex; align-items: center; gap: 16px; font-size: 15px; color: #d4dae6; }
     .lg-ico {
-      flex: none; width: 36px; height: 36px; border-radius: 10px;
-      display: grid; place-items: center;
-      background: rgba(59, 130, 246, .14);
-      border: 1px solid rgba(59, 130, 246, .28);
-      color: #93c5fd;
+      flex: none; width: 40px; height: 40px; border-radius: 12px; display: grid; place-items: center;
+      background: rgba(201,169,106,.10); border: 1px solid rgba(201,169,106,.34); color: var(--accent-hi);
     }
     .lg-ico svg { width: 18px; height: 18px; }
-    .lg-brand-foot { font-size: 13px; color: #64748b; }
+    .lg-brand-foot { font-size: 12.5px; color: #6b7893; letter-spacing: .06em; }
 
     /* ---------- Panel del formulario (derecha) ---------- */
     .lg-panel {
-      position: relative;
-      display: flex; flex-direction: column;
-      align-items: center; justify-content: center;
+      position: relative; display: flex; flex-direction: column; align-items: center; justify-content: center;
       padding: 40px 24px;
       background:
-        radial-gradient(600px 400px at 50% -10%, rgba(59, 130, 246, .10), transparent 60%),
+        radial-gradient(640px 420px at 50% -10%, rgba(201,169,106,.09), transparent 60%),
         var(--bg);
     }
-    .lg-card { width: 100%; max-width: 400px; }
-    .lg-mobile-logo { display: none; align-items: center; gap: 12px; margin-bottom: 28px; }
-    .lg-card h1 { font-size: 28px; font-weight: 700; letter-spacing: -.02em; margin-bottom: 6px; }
-    .lg-sub { color: var(--muted); font-size: 15px; margin-bottom: 28px; }
-    .lg-label { display: block; font-size: 13px; font-weight: 600; color: #c3cee0; margin-bottom: 8px; }
-    .lg-field { position: relative; margin-bottom: 18px; }
+    .lg-card {
+      width: 100%; max-width: 420px; padding: 44px 40px 36px; border-radius: 22px;
+      background: linear-gradient(180deg, rgba(21,35,62,.55), rgba(10,17,33,.9));
+      border: 1px solid rgba(201,169,106,.22);
+      box-shadow: 0 40px 80px -30px rgba(0,0,0,.85), inset 0 1px 0 rgba(255,255,255,.04);
+    }
+    .lg-mobile-logo { display: none; align-items: center; gap: 12px; margin-bottom: 26px; }
+    .lg-card h1 { font-family: var(--serif); font-size: 32px; font-weight: 600; letter-spacing: -.01em; margin-bottom: 8px; }
+    .lg-sub { color: var(--muted); font-size: 14.5px; margin-bottom: 30px; }
+    .lg-label { display: block; font-size: 12px; font-weight: 600; letter-spacing: .08em; text-transform: uppercase; color: #b9c2d4; margin-bottom: 9px; }
+    .lg-field { position: relative; margin-bottom: 20px; }
     .lg-field > svg.lg-lead {
-      position: absolute; left: 14px; top: 50%; transform: translateY(-50%);
-      width: 18px; height: 18px; color: #6b7a94; pointer-events: none;
+      position: absolute; left: 15px; top: 50%; transform: translateY(-50%);
+      width: 18px; height: 18px; color: #7d8aa6; pointer-events: none;
     }
     .lg-field input {
-      width: 100%; height: 48px; padding: 0 44px;
-      border-radius: 12px;
-      background: rgba(255, 255, 255, .035);
-      border: 1px solid var(--border);
-      color: var(--text); font-size: 15px; outline: none;
-      transition: border-color .15s, box-shadow .15s, background .15s;
+      width: 100%; height: 50px; padding: 0 46px; border-radius: 12px;
+      background: rgba(6,10,20,.6); border: 1px solid var(--hair); color: var(--text);
+      font-size: 15px; outline: none; transition: border-color .15s, box-shadow .15s, background .15s;
     }
-    .lg-field input::placeholder { color: #5b6a84; }
-    .lg-field input:hover { border-color: rgba(148, 163, 184, .32); }
-    .lg-field input:focus {
-      border-color: var(--accent);
-      box-shadow: 0 0 0 3px rgba(59, 130, 246, .22);
-      background: rgba(255, 255, 255, .05);
-    }
+    .lg-field input::placeholder { color: #75839f; }
+    .lg-field input:hover { border-color: rgba(201,169,106,.38); }
+    .lg-field input:focus { border-color: var(--accent); box-shadow: 0 0 0 3px rgba(201,169,106,.2); background: rgba(6,10,20,.85); }
+    .lg-field:focus-within > svg.lg-lead { color: var(--accent); }
     .lg-eye {
       position: absolute; right: 6px; top: 50%; transform: translateY(-50%);
-      width: 36px; height: 36px; display: grid; place-items: center;
-      border: 0; background: transparent; border-radius: 8px;
-      color: #7d8ca6; cursor: pointer;
+      width: 38px; height: 38px; display: grid; place-items: center;
+      border: 0; background: transparent; border-radius: 9px; color: #8592ad; cursor: pointer;
     }
-    .lg-eye:hover { color: #e6edf7; background: rgba(255, 255, 255, .06); }
+    .lg-eye:hover { color: var(--accent-hi); background: rgba(201,169,106,.10); }
     .lg-eye svg { width: 18px; height: 18px; }
     .lg-eye .off { display: none; }
     .lg-eye[aria-pressed="true"] .on { display: none; }
     .lg-eye[aria-pressed="true"] .off { display: block; }
 
-    .lg-error { min-height: 20px; margin: -4px 0 14px; font-size: 13.5px; color: var(--danger); }
+    .lg-error { min-height: 20px; margin: -6px 0 14px; font-size: 13.5px; color: var(--danger); }
 
     .lg-btn {
-      width: 100%; height: 48px; border: 0; border-radius: 12px;
-      cursor: pointer; font-weight: 600; font-size: 15px; color: #fff;
-      background: linear-gradient(135deg, var(--accent), var(--accent-2));
-      box-shadow: 0 10px 24px rgba(59, 130, 246, .28);
+      width: 100%; height: 52px; border: 0; border-radius: 12px; cursor: pointer;
+      font-weight: 700; font-size: 15px; letter-spacing: .04em; color: var(--on-accent);
+      background: linear-gradient(180deg, #e0c88c, #b8975a);
+      box-shadow: 0 14px 30px -10px rgba(201,169,106,.55), inset 0 1px 0 rgba(255,255,255,.45);
       transition: filter .15s, transform .05s, opacity .15s;
     }
-    .lg-btn:hover { filter: brightness(1.08); }
+    .lg-btn:hover { filter: brightness(1.07); }
     .lg-btn:active { transform: translateY(1px); }
     .lg-btn:disabled { cursor: progress; opacity: .75; }
     .lg-spin {
       display: none; width: 16px; height: 16px; margin-right: 10px;
-      border: 2px solid rgba(255, 255, 255, .45); border-top-color: #fff;
-      border-radius: 50%; vertical-align: -3px;
-      animation: lg-rot .7s linear infinite;
+      border: 2px solid rgba(11,16,32,.35); border-top-color: var(--on-accent);
+      border-radius: 50%; vertical-align: -3px; animation: lg-rot .7s linear infinite;
     }
     .lg-btn.is-loading .lg-spin { display: inline-block; }
     @keyframes lg-rot { to { transform: rotate(360deg); } }
     @media (prefers-reduced-motion: reduce) { .lg-spin { animation-duration: 1.6s; } }
 
-    .lg-help { margin-top: 22px; font-size: 13px; color: var(--muted); text-align: center; }
-    .lg-foot { position: absolute; bottom: 20px; font-size: 12px; color: #55637c; }
+    .lg-help { margin-top: 24px; font-size: 13px; color: var(--muted); text-align: center; }
+    .lg-foot { position: absolute; bottom: 20px; font-size: 12px; color: #5a6783; letter-spacing: .05em; }
 
     /* ---------- Selector de idioma ---------- */
-    .lg-lang { position: absolute; top: 20px; right: 24px; z-index: 5; }
+    .lg-lang { position: absolute; top: 22px; right: 26px; z-index: 5; }
     .lg-lang-btn {
-      display: flex; align-items: center; gap: 8px; height: 38px; padding: 0 12px;
-      border-radius: 10px; border: 1px solid var(--border);
-      background: rgba(15, 23, 42, .6); cursor: pointer;
-      font-size: 13.5px; font-weight: 600;
+      display: flex; align-items: center; gap: 8px; height: 40px; padding: 0 14px;
+      border-radius: 11px; border: 1px solid var(--border); background: rgba(14,24,44,.7);
+      cursor: pointer; font-size: 13.5px; font-weight: 600; letter-spacing: .04em;
     }
-    .lg-lang-btn:hover { border-color: rgba(148, 163, 184, .35); }
-    .lg-lang-btn svg { width: 14px; height: 14px; color: #7d8ca6; transition: transform .15s; }
+    .lg-lang-btn:hover { border-color: rgba(201,169,106,.5); }
+    .lg-lang-btn svg { width: 14px; height: 14px; color: var(--accent); transition: transform .15s; }
     .lg-lang-btn[aria-expanded="true"] svg { transform: rotate(180deg); }
     .lg-lang-menu {
-      position: absolute; right: 0; top: 44px; min-width: 160px; padding: 6px;
-      border-radius: 12px; border: 1px solid var(--border); background: #0e1626;
-      box-shadow: 0 18px 40px rgba(0, 0, 0, .45); display: none;
+      position: absolute; right: 0; top: 48px; min-width: 170px; padding: 6px;
+      border-radius: 13px; border: 1px solid var(--border); background: #0b1427;
+      box-shadow: 0 24px 50px -10px rgba(0,0,0,.8); display: none;
     }
     .lg-lang-menu.open { display: block; }
     .lg-lang-opt {
-      display: flex; align-items: center; gap: 10px; width: 100%;
-      padding: 9px 10px; border: 0; border-radius: 8px;
-      background: transparent; cursor: pointer; font-size: 14px; text-align: left;
+      display: flex; align-items: center; gap: 10px; width: 100%; padding: 10px 11px;
+      border: 0; border-radius: 9px; background: transparent; cursor: pointer; font-size: 14px; text-align: left;
     }
-    .lg-lang-opt:hover, .lg-lang-opt[aria-checked="true"] { background: rgba(59, 130, 246, .14); }
+    .lg-lang-opt:hover, .lg-lang-opt[aria-checked="true"] { background: rgba(201,169,106,.13); }
 
     /* ---------- Pantalla de elección de idioma ---------- */
     .lg-gate {
-      position: fixed; inset: 0; z-index: 50;
-      display: flex; align-items: center; justify-content: center;
+      position: fixed; inset: 0; z-index: 50; display: flex; align-items: center; justify-content: center;
       padding: 32px 20px; overflow-y: auto;
       background:
-        radial-gradient(800px 480px at 0% 0%, rgba(59, 130, 246, .28), transparent 62%),
-        radial-gradient(700px 520px at 100% 100%, rgba(99, 102, 241, .24), transparent 60%),
-        linear-gradient(165deg, #0b1429 0%, #070b14 100%);
+        radial-gradient(820px 520px at 12% 0%, rgba(201,169,106,.17), transparent 62%),
+        radial-gradient(760px 560px at 100% 100%, rgba(40,72,130,.55), transparent 62%),
+        linear-gradient(165deg, #0c1833 0%, #060a14 100%);
       transition: opacity .35s ease, visibility .35s;
     }
-    .lg-gate.is-hidden { opacity: 0; visibility: hidden; pointer-events: none; }
-    .lg-gate-inner { width: 100%; max-width: 760px; text-align: center; margin: auto; }
-    .lg-gate-logo { display: inline-flex; align-items: center; gap: 12px; margin-bottom: 36px; }
-    .lg-gate h2 { font-size: 30px; font-weight: 700; letter-spacing: -.02em; margin-bottom: 8px; }
-    .lg-gate-sub { color: var(--muted); font-size: 15px; margin-bottom: 36px; }
-    .lg-gate-options { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; }
-    .lg-gate-card {
-      position: relative;
-      display: flex; flex-direction: column; align-items: center; gap: 4px;
-      padding: 28px 16px 22px; border-radius: 18px; cursor: pointer;
-      border: 1px solid var(--border); background: rgba(15, 23, 42, .55);
-      transition: transform .15s, border-color .15s, box-shadow .15s, background .15s;
+    .lg-gate::before {
+      content: ""; position: absolute; inset: 0; pointer-events: none; opacity: .5;
+      background: repeating-linear-gradient(115deg, transparent 0 46px, rgba(201,169,106,.04) 46px 47px);
     }
-    .lg-gate-card:hover { transform: translateY(-3px); border-color: rgba(96, 165, 250, .55); background: rgba(30, 41, 59, .6); }
+    .lg-gate.is-hidden { opacity: 0; visibility: hidden; pointer-events: none; }
+    .lg-gate-inner { position: relative; width: 100%; max-width: 780px; text-align: center; margin: auto; }
+    .lg-gate-logo { display: inline-flex; align-items: center; gap: 14px; margin-bottom: 40px; }
+    .lg-gate h2 {
+      font-family: var(--serif); font-size: 38px; font-weight: 600; letter-spacing: -.01em; margin-bottom: 10px;
+      background: linear-gradient(180deg, #fbf4e2, #e3cc98); -webkit-background-clip: text; background-clip: text; -webkit-text-fill-color: transparent;
+    }
+    .lg-gate-sub { color: var(--muted); font-size: 15px; margin-bottom: 40px; }
+    .lg-gate-options { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 18px; }
+    .lg-gate-card {
+      position: relative; display: flex; flex-direction: column; align-items: center; gap: 4px;
+      padding: 30px 16px 24px; border-radius: 20px; cursor: pointer;
+      border: 1px solid var(--border); background: linear-gradient(180deg, rgba(21,35,62,.55), rgba(10,17,33,.85));
+      transition: transform .18s, border-color .18s, box-shadow .18s, background .18s;
+    }
+    .lg-gate-card:hover { transform: translateY(-4px); border-color: rgba(201,169,106,.6); box-shadow: 0 24px 44px -20px rgba(0,0,0,.9); }
     .lg-gate-card.is-primary {
       border-color: var(--accent);
-      box-shadow: 0 0 0 3px rgba(59, 130, 246, .18), 0 18px 40px rgba(59, 130, 246, .18);
+      box-shadow: 0 0 0 3px rgba(201,169,106,.16), 0 24px 48px -20px rgba(201,169,106,.35);
     }
     .lg-flag {
-      grid-area: flag;
-      width: 64px; height: 64px; display: grid; place-items: center;
-      font-size: 34px; border-radius: 50%; margin-bottom: 12px;
-      background: rgba(255, 255, 255, .06); border: 1px solid var(--border);
+      grid-area: flag; width: 68px; height: 68px; display: grid; place-items: center;
+      font-size: 34px; border-radius: 50%; margin-bottom: 14px;
+      background: rgba(255,255,255,.05); border: 1px solid rgba(201,169,106,.28);
     }
-    .lg-gate-name { grid-area: name; font-size: 18px; font-weight: 700; }
-    .lg-gate-code { grid-area: code; font-size: 12px; color: var(--muted); letter-spacing: .08em; }
+    .lg-gate-name { grid-area: name; font-family: var(--serif); font-size: 21px; font-weight: 600; }
+    .lg-gate-code { grid-area: code; font-size: 11.5px; color: var(--muted); letter-spacing: .18em; }
     .lg-gate-badge {
-      grid-area: badge;
-      margin-top: 10px; padding: 3px 10px; border-radius: 999px;
-      font-size: 11.5px; font-weight: 600; color: #bfdbfe;
-      background: rgba(59, 130, 246, .18); border: 1px solid rgba(59, 130, 246, .35);
+      grid-area: badge; margin-top: 12px; padding: 3px 11px; border-radius: 999px;
+      font-size: 11px; font-weight: 600; letter-spacing: .04em; color: var(--accent-hi);
+      background: rgba(201,169,106,.14); border: 1px solid rgba(201,169,106,.38);
     }
     .lg-gate-badge[hidden] { display: none; }
     @media (prefers-reduced-motion: reduce) {
@@ -221,15 +228,14 @@
       .lg-gate-card:hover { transform: none; }
     }
     @media (max-width: 640px) {
-      .lg-gate h2 { font-size: 26px; }
+      .lg-gate h2 { font-size: 30px; }
       .lg-gate-options { grid-template-columns: 1fr; gap: 12px; }
       .lg-gate-card {
         display: grid; grid-template-columns: auto 1fr auto;
         grid-template-areas: "flag name badge" "flag code badge";
-        column-gap: 14px; align-items: center; justify-items: start;
-        padding: 14px 18px; text-align: left;
+        column-gap: 16px; align-items: center; justify-items: start; padding: 14px 18px; text-align: left;
       }
-      .lg-flag { width: 52px; height: 52px; font-size: 28px; margin-bottom: 0; }
+      .lg-flag { width: 54px; height: 54px; font-size: 28px; margin-bottom: 0; }
       .lg-gate-badge { margin-top: 0; }
     }
 
@@ -238,7 +244,8 @@
       .lg-shell { grid-template-columns: 1fr; }
       .lg-brand { display: none; }
       .lg-mobile-logo { display: flex; }
-      .lg-panel { min-height: 100vh; justify-content: flex-start; padding-top: 88px; }
+      .lg-panel { min-height: 100vh; justify-content: flex-start; padding-top: 92px; }
+      .lg-card { padding: 34px 26px 28px; }
       .lg-foot { position: static; margin-top: 36px; }
     }
   </style>
