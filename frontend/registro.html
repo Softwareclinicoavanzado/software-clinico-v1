@@ -4,6 +4,9 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>ClinicOS | Prueba gratis</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Playfair+Display:wght@500;600;700&display=swap" rel="stylesheet">
 <style>
   * { box-sizing: border-box; }
   body {
@@ -33,7 +36,7 @@
   }
   .logo-icon {
     width: 32px; height: 32px;
-    background: linear-gradient(135deg,#3b82f6,#8b5cf6);
+    background: linear-gradient(135deg,#c9a96a,#a88a4e);
     border-radius: 8px;
     display: flex; align-items: center; justify-content: center;
   }
@@ -50,14 +53,14 @@
     margin-bottom: 16px;
     color: #1e293b;
   }
-  input:focus, select:focus { outline: none; border-color: #3b82f6; background: white; }
+  input:focus, select:focus { outline: none; border-color: #c9a96a; background: white; }
   button {
     width: 100%;
     padding: 14px;
     border: none;
     border-radius: 10px;
-    background: linear-gradient(135deg,#3b82f6,#8b5cf6);
-    color: white;
+    background: linear-gradient(135deg,#c9a96a,#a88a4e);
+    color: #0b1020;
     font-size: 15px;
     font-weight: bold;
     cursor: pointer;
@@ -73,6 +76,20 @@
   #vistaExito .icono { font-size: 48px; margin-bottom: 10px; }
   #vistaExito h2 { font-size: 19px; color: #1e293b; margin: 0 0 10px; }
   #vistaExito p { font-size: 14px; color: #64748b; line-height: 1.5; }
+
+  /* ---- Diseño premium ---- */
+  body { font-family: 'Inter', Arial, sans-serif; background: radial-gradient(900px 560px at 15% 0%,rgba(201,169,106,.16),transparent 60%),radial-gradient(800px 600px at 100% 100%,rgba(40,72,130,.5),transparent 60%),linear-gradient(165deg,#0c1833,#060a14); background-attachment: fixed; -webkit-font-smoothing: antialiased; }
+  .card { background: #fbf8f1; border: 1px solid rgba(201,169,106,.5); box-shadow: 0 40px 80px -30px rgba(0,0,0,.85), 0 0 0 6px rgba(201,169,106,.06); }
+  h1 { font-family: 'Playfair Display',Georgia,'Times New Roman',serif; font-size: 26px; font-weight: 600; color: #0b1020; letter-spacing: -.01em; }
+  #vistaExito h2 { font-family: 'Playfair Display',Georgia,'Times New Roman',serif; color: #0b1020; }
+  label { color: #2a3550; letter-spacing: .02em; }
+  input, select { background: #fff; border: 1px solid #e6dcc6; color: #0b1020; }
+  input:focus, select:focus { border-color: #c9a96a; box-shadow: 0 0 0 3px rgba(201,169,106,.25); background: #fff; }
+  .logo-icon { background: linear-gradient(135deg,#e8d3a0,#b8975a); box-shadow: 0 8px 20px rgba(201,169,106,.4), inset 0 1px 0 rgba(255,255,255,.45); }
+  .logo-icon svg { stroke: #0b1020; }
+  button { background: linear-gradient(180deg,#e0c88c,#b8975a); color: #0b1020; letter-spacing: .03em; box-shadow: 0 12px 26px -10px rgba(168,138,78,.7), inset 0 1px 0 rgba(255,255,255,.45); }
+  button, input, select { font-family: 'Inter', Arial, sans-serif; }
+  button:hover:not(:disabled) { filter: brightness(1.06); }
 </style>
 </head>
 <body>
@@ -85,7 +102,7 @@
         <strong style="font-size:18px; color:#1e293b;">ClinicOS</strong>
       </div>
       <h1>Empieza tu prueba gratis</h1>
-      <p class="subtitulo">14 días completos, sin pedir tarjeta.</p>
+      <p class="subtitulo">20 días completos, sin pedir tarjeta.</p>
 
       <label>Nombre de la clínica</label>
       <input type="text" id="regNombreClinica" placeholder="Ej. Clínica San José">
