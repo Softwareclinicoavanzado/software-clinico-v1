@@ -97,7 +97,7 @@ function iniciales(nombre) {
 }
 
 function colorAvatar(nombre) {
-    const paleta = ["#3b82f6", "#8b5cf6", "#22c55e", "#f59e0b", "#ec4899", "#06b6d4"];
+    const paleta = ["#c9a96a", "#a88a4e", "#22c55e", "#f59e0b", "#ec4899", "#06b6d4"];
     let hash = 0;
     for (let i = 0; i < (nombre || "").length; i++) hash = nombre.charCodeAt(i) + ((hash << 5) - hash);
     return paleta[Math.abs(hash) % paleta.length];
