@@ -35,7 +35,7 @@ function iniciales(nombre) {
 }
 
 function colorAvatar(nombre) {
-    const paleta = ["#3b82f6", "#8b5cf6", "#22c55e", "#f59e0b", "#ec4899", "#06b6d4"];
+    const paleta = ["#c9a96a", "#a88a4e", "#22c55e", "#f59e0b", "#ec4899", "#06b6d4"];
     let hash = 0;
     for (let i = 0; i < (nombre || "").length; i++) hash = nombre.charCodeAt(i) + ((hash << 5) - hash);
     return paleta[Math.abs(hash) % paleta.length];
@@ -221,7 +221,7 @@ function renderAuditoria(data) {
                 <span class="note-chip ${claseBadgeAccion(r.accion)}">${etiquetaAccion(r.accion)}</span>
             </div>
             <p class="note-text">
-                <strong style="color:#93c5fd;">${etiquetaEntidad(r.entidad)}</strong>
+                <strong style="color:#e3cc98;">${etiquetaEntidad(r.entidad)}</strong>
                 ${r.detalle ? " — " + escHTML(r.detalle) : ""}
             </p>
         `;
