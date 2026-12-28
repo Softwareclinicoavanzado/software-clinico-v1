@@ -417,7 +417,7 @@ function revelarContenido() {
 .tabs-bar { display: flex; align-items: center; gap: 4px; flex-wrap: wrap; margin-bottom: 20px; border-bottom: 1px solid rgba(148,163,184,.2); }
 .tabs-bar .tab-btn { width: auto; flex: none; background: transparent; color: #94a3b8; border: none; border-bottom: 2px solid transparent; border-radius: 0; padding: 10px 14px; margin-bottom: -1px; font-weight: 600; cursor: pointer; box-shadow: none; transform: none; display: inline-flex; align-items: center; gap: 8px; }
 .tabs-bar .tab-btn:hover { color: #e2e8f0; background: transparent; transform: none; }
-.tabs-bar .tab-btn.active { color: #93c5fd; border-bottom-color: #3b82f6; }
+.tabs-bar .tab-btn.active { color: #e3cc98; border-bottom-color: #c9a96a; }
 .tabs-bar .tab-btn svg { width: 15px; height: 15px; }
 .tabs-bar .tab-btn.tab-primary { margin-left: auto; margin-bottom: 6px; border: none; border-radius: 8px; background: #16a34a; color: #fff; padding: 8px 14px; }
 .tabs-bar .tab-btn.tab-primary:hover { background: #15803d; color: #fff; }
