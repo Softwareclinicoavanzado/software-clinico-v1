@@ -118,10 +118,10 @@
           </p>
 
           <label><strong>País</strong></label>
-          <select id="pagoPais" style="width:100%; margin-bottom:14px; padding:10px; border-radius:8px; background:#1a1a1a; color:white; border:1px solid #333;"></select>
+          <select id="pagoPais" style="width:100%; margin-bottom:14px; padding:10px; border-radius:8px; background:var(--bg-elevated); color:white; border:1px solid var(--border-strong);"></select>
 
           <label><strong>Proveedor de pago</strong></label>
-          <select id="pagoProveedor" style="width:100%; margin-bottom:6px; padding:10px; border-radius:8px; background:#1a1a1a; color:white; border:1px solid #333;">
+          <select id="pagoProveedor" style="width:100%; margin-bottom:6px; padding:10px; border-radius:8px; background:var(--bg-elevated); color:white; border:1px solid var(--border-strong);">
             <option value="recurrente">Recurrente</option>
             <option value="stripe">Stripe</option>
             <option value="mercadopago">MercadoPago</option>
@@ -132,19 +132,19 @@
           <div style="display:flex; gap:10px; margin-bottom:15px;">
             <div style="flex:1;">
               <label><strong>Moneda</strong></label>
-              <input type="text" id="pagoMoneda" maxlength="3" style="width:100%; text-transform:uppercase; padding:10px; border-radius:8px; background:#1a1a1a; color:white; border:1px solid #333;" placeholder="GTQ">
+              <input type="text" id="pagoMoneda" maxlength="3" style="width:100%; text-transform:uppercase; padding:10px; border-radius:8px; background:var(--bg-elevated); color:white; border:1px solid var(--border-strong);" placeholder="GTQ">
             </div>
             <div style="flex:1;">
               <label><strong>Monto del depósito</strong></label>
-              <input type="number" id="pagoMonto" min="1" step="0.01" style="width:100%; padding:10px; border-radius:8px; background:#1a1a1a; color:white; border:1px solid #333;" placeholder="50.00">
+              <input type="number" id="pagoMonto" min="1" step="0.01" style="width:100%; padding:10px; border-radius:8px; background:var(--bg-elevated); color:white; border:1px solid var(--border-strong);" placeholder="50.00">
             </div>
           </div>
 
           <label><strong>Llave secreta (Secret Key / Access Token)</strong></label>
-          <input type="password" id="pagoSecretKey" style="width:100%; margin-bottom:15px; padding:10px; border-radius:8px; background:#1a1a1a; color:white; border:1px solid #333;" placeholder="sk_live_... / APP_USR-...">
+          <input type="password" id="pagoSecretKey" style="width:100%; margin-bottom:15px; padding:10px; border-radius:8px; background:var(--bg-elevated); color:white; border:1px solid var(--border-strong);" placeholder="sk_live_... / APP_USR-...">
 
           <label><strong>Webhook Secret</strong></label>
-          <input type="password" id="pagoWebhookSecret" style="width:100%; margin-bottom:10px; padding:10px; border-radius:8px; background:#1a1a1a; color:white; border:1px solid #333;" placeholder="whsec_...">
+          <input type="password" id="pagoWebhookSecret" style="width:100%; margin-bottom:10px; padding:10px; border-radius:8px; background:var(--bg-elevated); color:white; border:1px solid var(--border-strong);" placeholder="whsec_...">
 
           <p style="font-size:12px; color:var(--text-muted); margin:6px 0 0;">
             URL de webhook para registrar en tu cuenta:<br>
