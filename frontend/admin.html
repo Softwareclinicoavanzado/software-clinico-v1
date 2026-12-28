@@ -6,12 +6,15 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta name="robots" content="noindex, nofollow">
   <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
-  <style>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Playfair+Display:wght@500;600;700&display=swap" rel="stylesheet">
+<style>
     :root {
-      --bg-app: #05070c; --bg-panel: #0a0e17; --bg-elevated: #0f1420; --bg-elevated-2: #131a29;
-      --border-soft: rgba(148,163,184,0.09); --border-strong: rgba(148,163,184,0.22);
-      --text-primary: #f1f5f9; --text-secondary: #94a3b8; --text-muted: #64748b;
-      --accent: #3b82f6; --accent-2: #8b5cf6; --success: #22c55e; --warning: #f59e0b; --danger: #ef4444;
+      --bg-app: #060a14; --bg-panel: #0a1121; --bg-elevated: #0e182c; --bg-elevated-2: #15233e;
+      --border-soft: rgba(201,169,106,0.12); --border-strong: rgba(201,169,106,0.32);
+      --text-primary: #f5f0e6; --text-secondary: #aeb7c8; --text-muted: #7f8ca6;
+      --accent: #c9a96a; --accent-2: #a88a4e; --success: #22c55e; --warning: #f59e0b; --danger: #ef4444;
     }
     * { box-sizing: border-box; }
     body { margin: 0; background: var(--bg-app); color: var(--text-primary); font-family: -apple-system, "Segoe UI", Roboto, Arial, sans-serif; font-size: 14px; }
@@ -101,7 +104,17 @@
     #toast.error { border-color: var(--danger); color: #fecaca; }
     #toast.ok { border-color: var(--success); color: #bbf7d0; }
     #bloqueo { display: none; padding: 60px 24px; text-align: center; color: var(--text-secondary); }
-  </style>
+  
+    /* ---- Diseño premium ---- */
+    body { font-family: 'Inter', -apple-system, "Segoe UI", Roboto, Arial, sans-serif; background: radial-gradient(1000px 520px at 80% -10%, rgba(201,169,106,.08), transparent 60%), radial-gradient(900px 600px at 0% 0%, #0f1c38 0%, var(--bg-app) 62%); background-attachment: fixed; -webkit-font-smoothing: antialiased; }
+    .topbar { background: rgba(8,14,28,.82); backdrop-filter: blur(8px); border-bottom: 1px solid rgba(201,169,106,.16); }
+    .brand { font-family: 'Playfair Display', Georgia, serif; font-weight: 600; font-size: 20px; letter-spacing: .01em; }
+    .brand small { font-family: 'Inter', Arial, sans-serif; text-transform: uppercase; letter-spacing: .08em; font-size: 10.5px; }
+    .card { background: linear-gradient(180deg, rgba(21,35,62,.55), rgba(10,17,33,.92)); box-shadow: 0 10px 30px -14px rgba(0,0,0,.65), inset 0 1px 0 rgba(255,255,255,.03); }
+    .card .num { font-family: 'Playfair Display', Georgia, serif; font-weight: 600; background: linear-gradient(180deg,#f3e3b8,#c9a96a); -webkit-background-clip: text; background-clip: text; -webkit-text-fill-color: transparent; }
+    .tab.activa { color: #ecd9a6; }
+    button.primary { background: linear-gradient(180deg,#e0c88c,#b8975a); color: #0b1020; border: none; }
+</style>
 </head>
 <body>
 
