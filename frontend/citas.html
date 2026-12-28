@@ -11,28 +11,28 @@
     .ag-resumen { display: flex; gap: 10px; flex-wrap: wrap; margin-bottom: 14px; }
     .ag-pill { display: inline-flex; align-items: center; gap: 6px; padding: 5px 12px; border-radius: 999px; font-size: 13px; color: #94a3b8; background: rgba(148,163,184,.08); border: 1px solid rgba(148,163,184,.18); }
     .ag-pill b { color: #e2e8f0; font-size: 14px; }
-    .ag-pill.is-hoy { color: #bfdbfe; background: rgba(59,130,246,.14); border-color: rgba(59,130,246,.35); }
+    .ag-pill.is-hoy { color: #efe0bd; background: rgba(201,169,106,.14); border-color: rgba(201,169,106,.35); }
     .ag-pill.is-hoy b { color: #fff; }
 
     .ag-toolbar { display: flex; flex-wrap: wrap; gap: 12px; align-items: center; justify-content: space-between; margin-bottom: 6px; }
     .ag-tabs { display: inline-flex; gap: 4px; padding: 4px; border-radius: 12px; background: rgba(148,163,184,.08); border: 1px solid rgba(148,163,184,.16); }
     .ag-tabs .ag-tab { width: auto; display: inline-flex; align-items: center; gap: 8px; padding: 8px 14px; border: 0; border-radius: 9px; background: transparent; color: #94a3b8; font-size: 13.5px; font-weight: 600; cursor: pointer; box-shadow: none; transform: none; }
     .ag-tabs .ag-tab:hover { color: #e2e8f0; background: rgba(148,163,184,.1); }
-    .ag-tabs .ag-tab.active { background: rgba(59,130,246,.18); color: #93c5fd; }
+    .ag-tabs .ag-tab.active { background: rgba(201,169,106,.18); color: #e3cc98; }
     .ag-count { font-size: 11.5px; padding: 1px 7px; border-radius: 999px; background: rgba(148,163,184,.18); color: #cbd5e1; }
-    .ag-tab.active .ag-count { background: rgba(59,130,246,.3); color: #bfdbfe; }
+    .ag-tab.active .ag-count { background: rgba(201,169,106,.3); color: #efe0bd; }
     .ag-filters { display: flex; gap: 10px; flex-wrap: wrap; }
     .ag-filters .ag-search, .ag-filters .ag-select { width: auto; height: 38px; padding: 0 12px; border-radius: 10px; border: 1px solid rgba(148,163,184,.22); background: rgba(15,23,42,.6); color: #e2e8f0; font-size: 14px; margin: 0; }
     .ag-filters .ag-search { min-width: 230px; }
 
     .ag-day { display: flex; align-items: baseline; gap: 10px; margin: 22px 0 10px; padding-bottom: 8px; border-bottom: 1px solid rgba(148,163,184,.14); }
     .ag-day h3 { margin: 0; font-size: 15px; font-weight: 700; color: #e2e8f0; }
-    .ag-day.is-hoy h3 { color: #93c5fd; }
+    .ag-day.is-hoy h3 { color: #e3cc98; }
     .ag-day span { font-size: 12.5px; color: #7d8ca6; }
     .ag-day .ag-day-count { margin-left: auto; padding: 1px 8px; border-radius: 999px; background: rgba(148,163,184,.14); color: #cbd5e1; }
 
     .ag-row { display: grid; grid-template-columns: 96px minmax(0, 1fr) auto; gap: 16px; align-items: center; padding: 14px 16px; margin-bottom: 10px; border-radius: 14px; border: 1px solid rgba(148,163,184,.16); background: rgba(15,23,42,.55); }
-    .ag-row:hover { border-color: rgba(96,165,250,.35); }
+    .ag-row:hover { border-color: rgba(217,191,134,.35); }
     .ag-row.is-cancelada { border-color: rgba(239,68,68,.4); background: rgba(239,68,68,.05); }
     .ag-row.is-completada { opacity: .92; }
     .ag-time strong { display: block; font-size: 16px; color: #f1f5f9; }
@@ -48,7 +48,7 @@
     .ag-chip-red { background: rgba(239,68,68,.16); color: #f87171; border-color: rgba(239,68,68,.35); }
     .ag-chip-amber { background: rgba(245,158,11,.15); color: #f59e0b; border-color: rgba(245,158,11,.35); }
     .ag-chip-gray { background: rgba(148,163,184,.14); color: #94a3b8; border-color: rgba(148,163,184,.3); }
-    .ag-chip-indigo { background: rgba(99,102,241,.15); color: #a5b4fc; border-color: rgba(99,102,241,.35); }
+    .ag-chip-indigo { background: rgba(168,138,78,.15); color: #a5b4fc; border-color: rgba(168,138,78,.35); }
     .ag-chip-violet { background: rgba(139,92,246,.15); color: #c4b5fd; border-color: rgba(139,92,246,.35); }
     .ag-chip-wa { background: rgba(37,211,102,.14); color: #25d366; border-color: rgba(37,211,102,.35); }
 
@@ -136,48 +136,48 @@
         </div>
 
         <div id="seccionFormulario" class="card" style="display: none;">
-          <h3 style="color: #2ecc71; margin-bottom: 15px;" data-i18n="agendar_nueva_cita">📝 Agendar Nueva Cita</h3>
+          <h3 style="color: #e3cc98; margin-bottom: 15px;" data-i18n="agendar_nueva_cita">📝 Agendar Nueva Cita</h3>
 
           <label><strong data-i18n="paciente_label">Paciente</strong></label>
-          <select id="pacienteSelect" style="width: 100%; margin-bottom: 15px; padding: 10px; border-radius: 8px; background: #1a1a1a; color: white;">
+          <select id="pacienteSelect" style="width: 100%; margin-bottom: 15px; padding: 10px; border-radius: 8px; background:var(--bg-elevated); color: white;">
             <option value="" data-i18n="seleccione_paciente">Seleccione un paciente</option>
           </select>
           <label><strong data-i18n="medico_label">Médico (opcional)</strong></label>
-          <select id="medicoSelect" style="width: 100%; margin-bottom: 15px; padding: 10px; border-radius: 8px; background: #1a1a1a; color: white;">
+          <select id="medicoSelect" style="width: 100%; margin-bottom: 15px; padding: 10px; border-radius: 8px; background:var(--bg-elevated); color: white;">
             <option value="" data-i18n="sin_medico_asignar">Sin asignar</option>
           </select>
           <label><strong data-i18n="fecha_label">Fecha</strong></label>
           <div style="display:flex; gap:8px; margin-bottom:15px;">
-            <select id="fechaDia" style="flex:1; padding:10px; border-radius:8px; background:#1a1a1a; color:white; border:1px solid #333;"></select>
-            <select id="fechaMes" style="flex:2; padding:10px; border-radius:8px; background:#1a1a1a; color:white; border:1px solid #333;"></select>
-            <select id="fechaAnio" style="flex:1; padding:10px; border-radius:8px; background:#1a1a1a; color:white; border:1px solid #333;"></select>
+            <select id="fechaDia" style="flex:1; padding:10px; border-radius:8px; background:var(--bg-elevated); color:white; border:1px solid var(--border-strong);"></select>
+            <select id="fechaMes" style="flex:2; padding:10px; border-radius:8px; background:var(--bg-elevated); color:white; border:1px solid var(--border-strong);"></select>
+            <select id="fechaAnio" style="flex:1; padding:10px; border-radius:8px; background:var(--bg-elevated); color:white; border:1px solid var(--border-strong);"></select>
           </div>
           <input type="hidden" id="fecha">
           <div id="panelResumenDia" style="margin-bottom:15px;"></div>
 
           <label><strong data-i18n="hora_label">Hora</strong></label>
-          <div style="background:#1a1a1a; border:1px solid #333; border-radius:10px; padding:16px; margin-bottom:8px;">
-            <div id="horaSliderValor" style="font-size:22px; font-weight:bold; color:#93c5fd; text-align:center; margin-bottom:12px;">--:--</div>
+          <div style="background:var(--bg-elevated); border:1px solid var(--border-strong); border-radius:10px; padding:16px; margin-bottom:8px;">
+            <div id="horaSliderValor" style="font-size:22px; font-weight:bold; color:#e3cc98; text-align:center; margin-bottom:12px;">--:--</div>
             <input type="range" id="horaSlider" min="0" max="1435" step="5" style="width:100%;">
           </div>
           <div id="horaSliderAviso" style="font-size:12px; color:#f59e0b; margin-bottom:15px; min-height:16px;"></div>
           <input type="hidden" id="hora">
 
           <label style="margin-top:14px; display:block;"><strong data-i18n="hora_fin_label">Hora de fin (aproximada)</strong></label>
-          <div style="background:#1a1a1a; border:1px solid #333; border-radius:10px; padding:16px; margin-bottom:8px;">
-            <div id="horaFinSliderValor" style="font-size:22px; font-weight:bold; color:#93c5fd; text-align:center; margin-bottom:12px;">--:--</div>
+          <div style="background:var(--bg-elevated); border:1px solid var(--border-strong); border-radius:10px; padding:16px; margin-bottom:8px;">
+            <div id="horaFinSliderValor" style="font-size:22px; font-weight:bold; color:#e3cc98; text-align:center; margin-bottom:12px;">--:--</div>
             <input type="range" id="horaFinSlider" min="0" max="1435" step="5" style="width:100%;">
           </div>
           <div id="horaFinSliderAviso" style="font-size:12px; color:#f59e0b; margin-bottom:15px; min-height:16px;"></div>
           <input type="hidden" id="horaFin">
 
           <label><strong data-i18n="motivo_label">Razón de la cita</strong></label>
-          <textarea id="motivo" data-i18n-placeholder="motivo_placeholder" placeholder="Ej. Consulta de rutina, dolor de cabeza, seguimiento..." style="width: 100%; margin-bottom: 15px; padding: 10px; border-radius: 8px; background: #1a1a1a; color: white; border: 1px solid #333; height: 90px; resize: vertical;"></textarea>
+          <textarea id="motivo" data-i18n-placeholder="motivo_placeholder" placeholder="Ej. Consulta de rutina, dolor de cabeza, seguimiento..." style="width: 100%; margin-bottom: 15px; padding: 10px; border-radius: 8px; background:var(--bg-elevated); color: white; border:1px solid var(--border-strong); height: 90px; resize: vertical;"></textarea>
 
           <!-- Cobros: plan Profesional en adelante (los campos siguen en el DOM, solo se ocultan) -->
           <div data-requiere="cobros">
             <label><strong data-i18n="tipo_pago_label">Tipo de pago</strong></label>
-            <select id="tipoPago" style="width: 100%; margin-bottom: 15px; padding: 10px; border-radius: 8px; background: #1a1a1a; color: white; border: 1px solid #333;">
+            <select id="tipoPago" style="width: 100%; margin-bottom: 15px; padding: 10px; border-radius: 8px; background:var(--bg-elevated); color: white; border:1px solid var(--border-strong);">
               <option value="particular" data-i18n="tipo_pago_particular">Particular</option>
               <option value="seguro" data-i18n="tipo_pago_seguro">Seguro</option>
             </select>
@@ -185,7 +185,7 @@
 
           <div id="wrapperMonto" data-requiere="cobros">
             <label><strong data-i18n="monto_label">Monto (opcional)</strong></label>
-            <input type="number" id="monto" step="0.01" min="0" placeholder="0.00" style="width: 100%; margin-bottom: 15px; padding: 10px; border-radius: 8px; background: #1a1a1a; color: white; border: 1px solid #333;">
+            <input type="number" id="monto" step="0.01" min="0" placeholder="0.00" style="width: 100%; margin-bottom: 15px; padding: 10px; border-radius: 8px; background:var(--bg-elevated); color: white; border:1px solid var(--border-strong);">
           </div>
 
           <label data-requiere="cobros" style="display:flex; align-items:center; gap:8px; margin-bottom:15px; cursor:pointer;">
