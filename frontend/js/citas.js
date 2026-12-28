@@ -86,7 +86,7 @@ function iniciales(nombre) {
 }
 
 function colorAvatar(nombre) {
-    const paleta = ["#3b82f6", "#8b5cf6", "#22c55e", "#f59e0b", "#ec4899", "#06b6d4"];
+    const paleta = ["#c9a96a", "#a88a4e", "#22c55e", "#f59e0b", "#ec4899", "#06b6d4"];
     let hash = 0;
     for (let i = 0; i < (nombre || "").length; i++) hash = nombre.charCodeAt(i) + ((hash << 5) - hash);
     return paleta[Math.abs(hash) % paleta.length];
@@ -353,15 +353,15 @@ function renderPanelResumenDia() {
         const nombre = mapaPacientesDia[c.paciente_id] || "Paciente";
         filas += `
             <div style="display:flex; justify-content:space-between; gap:10px; padding:6px 0; border-bottom:1px solid rgba(255,255,255,0.06);">
-                <span style="color:#93c5fd; font-weight:bold; min-width:70px;">${formatearRangoHora(c.hora, c.hora_fin)}</span>
+                <span style="color:#e3cc98; font-weight:bold; min-width:70px;">${formatearRangoHora(c.hora, c.hora_fin)}</span>
                 <span style="flex:1; color:#e2e8f0;">${nombre}${c.motivo ? ` — <span style="opacity:0.7;">${escHTML(c.motivo)}</span>` : ""}</span>
             </div>
         `;
     });
 
     panel.innerHTML = `
-        <div style="background:rgba(59,130,246,0.06); border:1px solid rgba(59,130,246,0.2); border-radius:10px; padding:12px 14px;">
-            <div style="font-size:12px; font-weight:bold; color:#93c5fd; margin-bottom:6px;">
+        <div style="background:rgba(201,169,106,0.06); border:1px solid rgba(201,169,106,0.2); border-radius:10px; padding:12px 14px;">
+            <div style="font-size:12px; font-weight:bold; color:#e3cc98; margin-bottom:6px;">
                 🗓️ Citas ya agendadas ese día (${citasDelDiaSeleccionado.length})
             </div>
             ${filas}
