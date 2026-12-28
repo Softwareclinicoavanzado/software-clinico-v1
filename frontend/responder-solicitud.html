@@ -4,6 +4,9 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>ClinicOS | Responder solicitud</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Playfair+Display:wght@500;600;700&display=swap" rel="stylesheet">
 <style>
   * { box-sizing: border-box; }
   body {
@@ -31,7 +34,7 @@
   .spinner {
     width: 32px; height: 32px;
     border: 3px solid #e2e8f0;
-    border-top-color: #3b82f6;
+    border-top-color: #c9a96a;
     border-radius: 50%;
     margin: 0 auto 16px;
     animation: girar 0.8s linear infinite;
@@ -40,8 +43,8 @@
   .btn-accion-prompt {
     display: inline-block;
     margin-top: 18px;
-    background: #3b82f6;
-    color: white;
+    background: #c9a96a;
+    color: #0b1020;
     text-decoration: none;
     font-size: 14px;
     font-weight: bold;
@@ -51,6 +54,15 @@
     cursor: pointer;
     font-family: inherit;
   }
+
+  /* ---- Diseño premium ---- */
+  body { font-family: 'Inter', Arial, sans-serif; background: radial-gradient(900px 500px at 50% -10%, rgba(201,169,106,.22), transparent 60%), #f3ede0; -webkit-font-smoothing: antialiased; }
+  .card { background: #fffdf8; border: 1px solid rgba(201,169,106,.45); border-radius: 20px; box-shadow: 0 30px 60px -28px rgba(11,16,32,.35), 0 0 0 6px rgba(201,169,106,.08); }
+  h1 { font-family: 'Playfair Display',Georgia,'Times New Roman',serif; font-weight: 600; font-size: 24px; color: #0b1020; letter-spacing: -.01em; }
+  p { color: #5b6578; }
+  .spinner { border-color: #eadfc6; border-top-color: #b8975a; }
+  .lang-btn { border-color: #e6dcc6; background: #fffdf8; }
+  .btn-reprogramar, .btn-accion-prompt { background: linear-gradient(180deg,#e0c88c,#b8975a); letter-spacing: .03em; box-shadow: 0 12px 24px -10px rgba(168,138,78,.7), inset 0 1px 0 rgba(255,255,255,.45); }
 </style>
 </head>
 <body>
