@@ -144,9 +144,16 @@
         <div id="seccionVerHistorial" style="display: none;">
           <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 20px;">
             <h3 style="color: #c9a96a;" data-i18n="historial_registros">📋 Registros del Historial</h3>
-            <button type="button" onclick="exportarPDF()" style="background-color: #c9a96a; padding: 8px 12px; font-size: 0.9rem;" data-i18n="historial_exportar_pdf">
-              📄 PDF
-            </button>
+            <div style="display:flex; gap:10px; flex-wrap:wrap;">
+              <button type="button" class="excel-btn" onclick="exportarExcel()">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6"/><path d="M8 13h8M8 17h8"/></svg>
+                <span data-i18n="historial_exportar_excel">Descargar Excel</span>
+              </button>
+              <button type="button" class="pdf-btn" onclick="exportarPDF()">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6"/><path d="M12 18v-6M9 15l3 3 3-3"/></svg>
+                <span data-i18n="historial_exportar_pdf">Descargar PDF</span>
+              </button>
+            </div>
           </div>
           <ul class="lista" id="listaHistorial" style="padding: 0;"></ul>
         </div>
@@ -160,6 +167,7 @@
   <script src="./js/session.js"></script>
   <script src="./js/layout.js"></script>
   <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+  <script src="https://cdn.sheetjs.com/xlsx-0.20.3/package/dist/xlsx.full.min.js"></script>
   <script src="./js/pdf.js"></script>
   <script src="./js/auditoria.js"></script>
   <script src="./js/historial.js"></script>
