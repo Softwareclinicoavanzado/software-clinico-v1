@@ -927,7 +927,13 @@
       await cargarServicios();
     } catch (e) {
       if (e.status === 403) mostrarBloqueo(e.message);
-      else if (e.status !== 401) toast(e.message, "error");
+      else if (e.status !== 401) {
+        toast(e.message, "error");
+        const detalle = esc(e.message || "Error desconocido") + (e.status ? " (código " + esc(e.status) + ")" : "");
+        $("filas").innerHTML = `<tr><td colspan="10" class="vacio"><strong>No se pudo cargar la lista de clínicas.</strong><br>${detalle}<br><br><button id="btnReintentar">Reintentar</button></td></tr>`;
+        const r = $("btnReintentar");
+        if (r) r.addEventListener("click", () => window.location.reload());
+      }
     }
   }
 
