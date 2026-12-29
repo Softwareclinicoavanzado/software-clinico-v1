@@ -279,6 +279,30 @@ function exportarPDF() {
     doc.save(`Historial_${paciente.nombre.replace(/\s+/g, '_')}.pdf`);
 }
 
+function exportarExcel() {
+    if (!window.XLSX || !paciente) return alert("Error con los datos o la librería Excel");
+    const lang = localStorage.getItem("lang") || "es";
+    const etq = {
+        es: { fecha: "Fecha", tipo: "Tipo", detalle: "Detalle", hoja: "Historial" },
+        en: { fecha: "Date", tipo: "Type", detalle: "Details", hoja: "Record" },
+        fr: { fecha: "Date", tipo: "Type", detalle: "Détails", hoja: "Dossier" }
+    };
+    const et = etq[lang] || etq.es;
+    if (!historial.length) return alert(t("historial_sin_registros"));
+
+    const filas = historial.map(h => ({
+        [et.fecha]: h.fecha || "",
+        [et.tipo]: traducirTipoNota(h.tipo),
+        [et.detalle]: h.texto || ""
+    }));
+    const ws = XLSX.utils.json_to_sheet(filas);
+    ws["!cols"] = [{ wch: 22 }, { wch: 16 }, { wch: 80 }];
+    const wb = XLSX.utils.book_new();
+    XLSX.utils.book_append_sheet(wb, ws, et.hoja);
+    const hoy = new Date().toISOString().slice(0, 10);
+    XLSX.writeFile(wb, `Historial_${paciente.nombre.replace(/\s+/g, "_")}_${hoy}.xlsx`);
+}
+
 function volver() { window.location.href = "pacientes.html"; }
 
 function gestionarVistaActual() {
