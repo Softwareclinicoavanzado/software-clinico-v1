@@ -44,7 +44,16 @@
             gate_sub: "Puedes cambiarlo en cualquier momento.",
             badge_detectado: "Detectado",
             badge_ultimo: "Último usado",
-            sesion_expirada: "Tu sesión expiró. Inicia sesión de nuevo."
+            sesion_expirada: "Tu sesión expiró. Inicia sesión de nuevo.",
+            olvide: "¿Olvidaste tu contraseña?",
+            olvide_titulo: "Recupera tu contraseña",
+            olvide_sub: "Escribe tu correo y te enviaremos un enlace para crear una contraseña nueva.",
+            enviar_enlace: "Enviar enlace",
+            enviando: "Enviando...",
+            volver: "← Volver a iniciar sesión",
+            enlace_enviado: "Si el correo está registrado, te enviamos un enlace para crear una contraseña nueva. Revisa tu bandeja de entrada y la carpeta de spam.",
+            espera_enlace: "Espera un minuto antes de pedir otro enlace.",
+            correo_invalido: "Escribe un correo válido."
         },
         en: {
             titulo: "Welcome back",
@@ -75,7 +84,16 @@
             gate_sub: "You can change it at any time.",
             badge_detectado: "Detected",
             badge_ultimo: "Last used",
-            sesion_expirada: "Your session expired. Please sign in again."
+            sesion_expirada: "Your session expired. Please sign in again.",
+            olvide: "Forgot your password?",
+            olvide_titulo: "Recover your password",
+            olvide_sub: "Enter your email and we will send you a link to create a new password.",
+            enviar_enlace: "Send link",
+            enviando: "Sending...",
+            volver: "← Back to sign in",
+            enlace_enviado: "If the email is registered, we sent you a link to create a new password. Check your inbox and spam folder.",
+            espera_enlace: "Please wait a minute before requesting another link.",
+            correo_invalido: "Enter a valid email."
         },
         fr: {
             titulo: "Content de vous revoir",
@@ -106,7 +124,16 @@
             gate_sub: "Vous pouvez la modifier à tout moment.",
             badge_detectado: "Détectée",
             badge_ultimo: "Dernière utilisée",
-            sesion_expirada: "Votre session a expiré. Veuillez vous reconnecter."
+            sesion_expirada: "Votre session a expiré. Veuillez vous reconnecter.",
+            olvide: "Mot de passe oublié ?",
+            olvide_titulo: "Récupérez votre mot de passe",
+            olvide_sub: "Saisissez votre e-mail et nous vous enverrons un lien pour créer un nouveau mot de passe.",
+            enviar_enlace: "Envoyer le lien",
+            enviando: "Envoi...",
+            volver: "← Retour à la connexion",
+            enlace_enviado: "Si l'e-mail est enregistré, nous vous avons envoyé un lien pour créer un nouveau mot de passe. Vérifiez votre boîte de réception et vos spams.",
+            espera_enlace: "Patientez une minute avant de demander un autre lien.",
+            correo_invalido: "Saisissez un e-mail valide."
         }
     };
 
@@ -321,6 +348,59 @@
     }
 
     form.addEventListener("submit", iniciarSesion);
+
+    /* ---------- Recuperar contraseña ---------- */
+    const loginPanel = $("loginPanel");
+    const forgotPanel = $("forgotPanel");
+    const forgotForm = $("forgotForm");
+    const forgotEmail = $("forgotEmail");
+    const forgotBtn = $("forgotBtn");
+    const forgotMsg = $("forgotMsg");
+    let esperaHasta = 0;
+
+    function mostrarOlvide(si) {
+        loginPanel.hidden = si;
+        forgotPanel.hidden = !si;
+        forgotMsg.textContent = "";
+        forgotMsg.className = "lg-error";
+        if (si) { forgotEmail.value = inputUsuario.value.trim(); forgotEmail.focus(); }
+        else { inputUsuario.focus(); }
+    }
+    $("olvide").addEventListener("click", function () { mostrarOlvide(true); });
+    $("volverLogin").addEventListener("click", function () { mostrarOlvide(false); });
+
+    async function enviarEnlace(ev) {
+        ev.preventDefault();
+        const correo = forgotEmail.value.trim().toLowerCase();
+        forgotMsg.className = "lg-error";
+        if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(correo)) { forgotMsg.textContent = t("correo_invalido"); return; }
+        if (Date.now() < esperaHasta) { forgotMsg.textContent = t("espera_enlace"); return; }
+        forgotBtn.disabled = true;
+        forgotBtn.classList.add("is-loading");
+        $("forgotBtnText").textContent = t("enviando");
+        try {
+            const r = await supabaseClient.auth.resetPasswordForEmail(correo);
+            const err = r && r.error;
+            if (!err) {
+                esperaHasta = Date.now() + 60000;
+                forgotMsg.className = "lg-error lg-ok";
+                forgotMsg.textContent = t("enlace_enviado");
+            } else if (err.status === 429 || /rate limit|security purposes/i.test(err.message || "")) {
+                forgotMsg.textContent = t("espera_enlace");
+            } else if (/fetch|network/i.test(err.message || "")) {
+                forgotMsg.textContent = t("conexion");
+            } else {
+                forgotMsg.textContent = t("error_servidor") + detalle(err);
+            }
+        } catch (e) {
+            forgotMsg.textContent = t("conexion") + detalle(e);
+        } finally {
+            forgotBtn.disabled = false;
+            forgotBtn.classList.remove("is-loading");
+            $("forgotBtnText").textContent = t("enviar_enlace");
+        }
+    }
+    forgotForm.addEventListener("submit", enviarEnlace);
 
     /* Si ya hay una sesión válida, se entra directo al dashboard */
     async function entrarSiYaHaySesion() {
