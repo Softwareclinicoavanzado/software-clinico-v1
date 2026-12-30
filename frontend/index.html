@@ -239,6 +239,13 @@
       .lg-gate-badge { margin-top: 0; }
     }
 
+
+    /* ---------- Recuperar contraseña ---------- */
+    [hidden] { display: none !important; }
+    .lg-link { background: none; border: 0; padding: 4px 2px; color: var(--accent-hi); font: inherit; font-size: 13.5px; cursor: pointer; text-decoration: underline; text-underline-offset: 4px; text-decoration-color: rgba(201,169,106,.5); }
+    .lg-link:hover { color: #fff; text-decoration-color: var(--accent); }
+    .lg-error.lg-ok { color: #86efac; }
+
     /* ---------- Móvil y pantallas angostas ---------- */
     @media (max-width: 900px) {
       .lg-shell { grid-template-columns: 1fr; }
@@ -341,6 +348,7 @@
           <span class="lg-logo-name">ClinicOS</span>
         </div>
 
+        <div id="loginPanel">
         <h1 data-k="titulo">Bienvenido de nuevo</h1>
         <p class="lg-sub" data-k="subtitulo">Ingresa a tu clínica para continuar</p>
 
@@ -368,7 +376,25 @@
           </button>
         </form>
 
-        <p class="lg-help" data-k="ayuda">¿Olvidaste tu contraseña? Pídele a tu administrador que la restablezca.</p>
+        <p class="lg-help"><button type="button" class="lg-link" id="olvide" data-k="olvide">¿Olvidaste tu contraseña?</button></p>
+        </div>
+
+        <div id="forgotPanel" hidden>
+          <h1 data-k="olvide_titulo">Recupera tu contraseña</h1>
+          <p class="lg-sub" data-k="olvide_sub">Escribe tu correo y te enviaremos un enlace para crear una contraseña nueva.</p>
+          <form id="forgotForm" novalidate>
+            <label class="lg-label" for="forgotEmail" data-k="correo">Correo electrónico</label>
+            <div class="lg-field">
+              <svg class="lg-lead" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/></svg>
+              <input id="forgotEmail" type="email" inputmode="email" autocomplete="email" autocapitalize="none" spellcheck="false" placeholder="nombre@clinica.com" data-kph="ph_correo">
+            </div>
+            <p id="forgotMsg" class="lg-error" role="status" aria-live="polite"></p>
+            <button id="forgotBtn" type="submit" class="lg-btn">
+              <span class="lg-spin" aria-hidden="true"></span><span id="forgotBtnText" data-k="enviar_enlace">Enviar enlace</span>
+            </button>
+          </form>
+          <p class="lg-help"><button type="button" class="lg-link" id="volverLogin" data-k="volver">← Volver a iniciar sesión</button></p>
+        </div>
       </div>
 
       <p class="lg-foot">&copy; 2026 ClinicOS</p>
