@@ -69,9 +69,44 @@
   .logo-icon svg { stroke: #0b1020; }
   button { background: linear-gradient(180deg,#e0c88c,#b8975a); color: #0b1020; letter-spacing: .03em; box-shadow: 0 12px 26px -10px rgba(168,138,78,.7), inset 0 1px 0 rgba(255,255,255,.45); }
   button:hover:not(:disabled) { filter: brightness(1.06); }
+
+  /* ---- Selector de idioma ---- */
+  .lang-wrap { position: fixed; top: 18px; right: 22px; z-index: 20; display: flex; align-items: center; gap: 12px; }
+  .lang-hint { display: flex; align-items: center; gap: 8px; color: #e3cc98; font-size: 12px; letter-spacing: .05em; transition: opacity .3s; }
+  .lang-hint.oculto { opacity: 0; pointer-events: none; }
+  .lang-hint svg { width: 22px; height: 22px; animation: empujar 1.2s ease-in-out infinite; }
+  @keyframes empujar { 0%,100% { transform: translateX(0); } 50% { transform: translateX(6px); } }
+  @media (prefers-reduced-motion: reduce) { .lang-hint svg { animation: none; } }
+  .lang { position: relative; }
+  .lang-btn { display: flex; align-items: center; gap: 8px; width: auto; height: 40px; padding: 0 14px; margin: 0; border-radius: 11px; border: 1px solid rgba(201,169,106,.55); background: rgba(14,24,44,.8); color: #f5f0e6; font-size: 13.5px; font-weight: 600; letter-spacing: .04em; cursor: pointer; box-shadow: none; }
+  .lang-btn:hover:not(:disabled) { background: rgba(201,169,106,.18); filter: none; }
+  .lang-btn .chev { width: 14px; height: 14px; color: #c9a96a; transition: transform .15s; }
+  .lang-btn[aria-expanded="true"] .chev { transform: rotate(180deg); }
+  .lang-menu { display: none; position: absolute; right: 0; top: 48px; min-width: 170px; padding: 6px; border-radius: 13px; border: 1px solid rgba(201,169,106,.45); background: #0b1427; box-shadow: 0 24px 50px -10px rgba(0,0,0,.8); }
+  .lang-menu.abierto { display: block; }
+  .lang-opt { display: flex; align-items: center; gap: 10px; width: 100%; height: auto; margin: 0; padding: 10px 11px; border: 0; border-radius: 9px; background: transparent; color: #f5f0e6; font-size: 14px; font-weight: 500; letter-spacing: 0; text-align: left; cursor: pointer; box-shadow: none; }
+  .lang-opt:hover:not(:disabled), .lang-opt[aria-checked="true"] { background: rgba(201,169,106,.16); filter: none; }
+  @media (max-width: 520px) { .lang-wrap { top: 10px; right: 10px; gap: 8px; } .lang-hint span { display: none; } }
 </style>
 </head>
 <body>
+  <div class="lang-wrap">
+    <div class="lang-hint" id="langHint" aria-hidden="true">
+      <span>Language · Idioma · Langue</span>
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+    </div>
+    <div class="lang">
+      <button type="button" class="lang-btn" id="langBtn" aria-haspopup="true" aria-expanded="false" aria-label="Language / Idioma / Langue">
+        <span id="langFlag">🇲🇽</span><span id="langCode">ES</span>
+        <svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg>
+      </button>
+      <div class="lang-menu" id="langMenu" role="menu">
+        <button type="button" class="lang-opt" role="menuitemradio" data-lang="es">🇲🇽 Español</button>
+        <button type="button" class="lang-opt" role="menuitemradio" data-lang="en">🇺🇸 English</button>
+        <button type="button" class="lang-opt" role="menuitemradio" data-lang="fr">🇫🇷 Français</button>
+      </div>
+    </div>
+  </div>
   <div class="card">
     <div id="vistaForm">
       <h1 data-k="titulo">Crea tu nueva contraseña</h1>
@@ -105,21 +140,64 @@
     const supabaseClient = supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY);
 
     const T = {
-      es: { titulo: "Crea tu nueva contraseña", sub: "Escribe una contraseña nueva para entrar a ClinicOS. No cambia nada hasta que toques el botón de abajo.", nueva: "Nueva contraseña", confirmar: "Confirmar contraseña", ph1: "Mínimo 8 caracteres", ph2: "Repite la contraseña", guardar: "Guardar contraseña", guardando: "Guardando...", exito_t: "¡Listo!", exito_s: "Tu contraseña se cambió. Ya puedes entrar con la nueva.", ir_login: "Ir a iniciar sesión", inv_t: "Este enlace ya no es válido", inv_s: "Puede que ya lo hayas usado o que haya expirado. Pide uno nuevo desde la pantalla de inicio de sesión.", e_corta: "La contraseña debe tener al menos 8 caracteres.", e_igual: "Las contraseñas no coinciden.", e_link: "Este enlace no es válido.", e_fallo: "No se pudo cambiar la contraseña: " },
-      en: { titulo: "Create your new password", sub: "Enter a new password to sign in to ClinicOS. Nothing changes until you tap the button below.", nueva: "New password", confirmar: "Confirm password", ph1: "At least 8 characters", ph2: "Repeat the password", guardar: "Save password", guardando: "Saving...", exito_t: "All set!", exito_s: "Your password was changed. You can now sign in with the new one.", ir_login: "Go to sign in", inv_t: "This link is no longer valid", inv_s: "You may have already used it, or it may have expired. Request a new one from the sign-in screen.", e_corta: "The password must be at least 8 characters.", e_igual: "The passwords do not match.", e_link: "This link is not valid.", e_fallo: "The password could not be changed: " },
-      fr: { titulo: "Créez votre nouveau mot de passe", sub: "Saisissez un nouveau mot de passe pour vous connecter à ClinicOS. Rien ne change tant que vous n'appuyez pas sur le bouton ci-dessous.", nueva: "Nouveau mot de passe", confirmar: "Confirmer le mot de passe", ph1: "Au moins 8 caractères", ph2: "Répétez le mot de passe", guardar: "Enregistrer le mot de passe", guardando: "Enregistrement...", exito_t: "C'est fait !", exito_s: "Votre mot de passe a été modifié. Vous pouvez vous connecter avec le nouveau.", ir_login: "Aller à la connexion", inv_t: "Ce lien n'est plus valide", inv_s: "Vous l'avez peut-être déjà utilisé, ou il a expiré. Demandez-en un nouveau depuis l'écran de connexion.", e_corta: "Le mot de passe doit contenir au moins 8 caractères.", e_igual: "Les mots de passe ne correspondent pas.", e_link: "Ce lien n'est pas valide.", e_fallo: "Impossible de changer le mot de passe : " }
+      es: { titulo: "Crea tu nueva contraseña", sub: "Escribe una contraseña nueva para entrar a ClinicOS. No cambia nada hasta que toques el botón de abajo.", nueva: "Nueva contraseña", confirmar: "Confirmar contraseña", ph1: "Mínimo 8 caracteres", ph2: "Repite la contraseña", guardar: "Guardar contraseña", guardando: "Guardando...", exito_t: "¡Listo!", exito_s: "Tu contraseña se cambió. Ya puedes entrar con la nueva.", ir_login: "Ir a iniciar sesión", inv_t: "Este enlace ya no es válido", inv_s: "Puede que ya lo hayas usado o que haya expirado. Pide uno nuevo desde la pantalla de inicio de sesión.", e_corta: "La contraseña debe tener al menos 8 caracteres.", e_igual: "Las contraseñas no coinciden.", e_link: "Este enlace no es válido.", e_fallo: "No se pudo cambiar la contraseña: ", e_misma: "La contraseña nueva debe ser diferente a la anterior." },
+      en: { titulo: "Create your new password", sub: "Enter a new password to sign in to ClinicOS. Nothing changes until you tap the button below.", nueva: "New password", confirmar: "Confirm password", ph1: "At least 8 characters", ph2: "Repeat the password", guardar: "Save password", guardando: "Saving...", exito_t: "All set!", exito_s: "Your password was changed. You can now sign in with the new one.", ir_login: "Go to sign in", inv_t: "This link is no longer valid", inv_s: "You may have already used it, or it may have expired. Request a new one from the sign-in screen.", e_corta: "The password must be at least 8 characters.", e_igual: "The passwords do not match.", e_link: "This link is not valid.", e_fallo: "The password could not be changed: ", e_misma: "The new password must be different from the old one." },
+      fr: { titulo: "Créez votre nouveau mot de passe", sub: "Saisissez un nouveau mot de passe pour vous connecter à ClinicOS. Rien ne change tant que vous n'appuyez pas sur le bouton ci-dessous.", nueva: "Nouveau mot de passe", confirmar: "Confirmer le mot de passe", ph1: "Au moins 8 caractères", ph2: "Répétez le mot de passe", guardar: "Enregistrer le mot de passe", guardando: "Enregistrement...", exito_t: "C'est fait !", exito_s: "Votre mot de passe a été modifié. Vous pouvez vous connecter avec le nouveau.", ir_login: "Aller à la connexion", inv_t: "Ce lien n'est plus valide", inv_s: "Vous l'avez peut-être déjà utilisé, ou il a expiré. Demandez-en un nouveau depuis l'écran de connexion.", e_corta: "Le mot de passe doit contenir au moins 8 caractères.", e_igual: "Les mots de passe ne correspondent pas.", e_link: "Ce lien n'est pas valide.", e_fallo: "Impossible de changer le mot de passe : ", e_misma: "Le nouveau mot de passe doit être différent de l'ancien." }
     };
-    let lang = "es";
-    try { const g = localStorage.getItem("lang"); if (T[g]) lang = g; } catch (_e) { /* modo privado */ }
+    const IDIOMAS = { es: { flag: "🇲🇽", code: "ES" }, en: { flag: "🇺🇸", code: "EN" }, fr: { flag: "🇫🇷", code: "FR" } };
+
+    // 1) idioma que la persona ya eligió; 2) idioma del navegador; 3) español.
+    function detectarIdioma() {
+      try { const g = localStorage.getItem("lang"); if (T[g]) return g; } catch (_e) { /* modo privado */ }
+      const prefs = (navigator.languages && navigator.languages.length) ? navigator.languages : [navigator.language || "es"];
+      for (const p of prefs) {
+        const base = String(p).toLowerCase().split("-")[0];
+        if (T[base]) return base;
+      }
+      return "es";
+    }
+    let lang = detectarIdioma();
     const t = (k) => (T[lang] && T[lang][k]) || T.es[k] || k;
 
     function aplicarIdioma() {
       document.documentElement.lang = lang;
       document.querySelectorAll("[data-k]").forEach((el) => { el.textContent = t(el.dataset.k); });
       document.querySelectorAll("[data-kph]").forEach((el) => { el.placeholder = t(el.dataset.kph); });
+      document.getElementById("langFlag").textContent = IDIOMAS[lang].flag;
+      document.getElementById("langCode").textContent = IDIOMAS[lang].code;
+      document.querySelectorAll(".lang-opt").forEach((b) => b.setAttribute("aria-checked", String(b.dataset.lang === lang)));
+      const btn = document.getElementById("btnGuardar");
+      if (btn && !btn.disabled) btn.innerText = t("guardar");
+    }
+
+    function configurarSelector() {
+      const btn = document.getElementById("langBtn");
+      const menu = document.getElementById("langMenu");
+      const hint = document.getElementById("langHint");
+      const cerrar = () => { menu.classList.remove("abierto"); btn.setAttribute("aria-expanded", "false"); };
+      btn.addEventListener("click", (ev) => {
+        ev.stopPropagation();
+        const abierto = menu.classList.toggle("abierto");
+        btn.setAttribute("aria-expanded", String(abierto));
+        hint.classList.add("oculto");
+      });
+      document.addEventListener("click", cerrar);
+      document.addEventListener("keydown", (ev) => { if (ev.key === "Escape") cerrar(); });
+      menu.querySelectorAll(".lang-opt").forEach((b) => {
+        b.addEventListener("click", () => {
+          lang = b.dataset.lang;
+          try { localStorage.setItem("lang", lang); } catch (_e) { /* modo privado */ }
+          const err = document.getElementById("mensajeError");
+          err.style.display = "none"; err.innerText = "";
+          aplicarIdioma();
+          cerrar();
+          hint.classList.add("oculto");
+        });
+      });
     }
 
     let tokenHash = null;
+    let sesionLista = false;
 
     function mostrarError(msg) {
       const el = document.getElementById("mensajeError");
@@ -130,6 +208,7 @@
     // Solo LEE la URL. El enlace NO se consume hasta que la persona toca el botón
     // (así los antivirus y vistas previas del correo no lo gastan).
     function leerParametrosURL() {
+      configurarSelector();
       aplicarIdioma();
       const params = new URLSearchParams(window.location.search);
       tokenHash = params.get("token_hash");
@@ -150,8 +229,13 @@
       btn.disabled = true;
       btn.innerText = t("guardando");
       try {
-        const { error: errorVerificacion } = await supabaseClient.auth.verifyOtp({ token_hash: tokenHash, type: "recovery" });
-        if (errorVerificacion) throw errorVerificacion;
+        // El enlace se gasta una sola vez: si la contraseña se rechaza (por ejemplo, es igual a la anterior),
+        // la sesión temporal sigue abierta y el reintento solo vuelve a llamar a updateUser.
+        if (!sesionLista) {
+          const { error: errorVerificacion } = await supabaseClient.auth.verifyOtp({ token_hash: tokenHash, type: "recovery" });
+          if (errorVerificacion) throw errorVerificacion;
+          sesionLista = true;
+        }
 
         const { error: errorPassword } = await supabaseClient.auth.updateUser({ password: pass1 });
         if (errorPassword) throw errorPassword;
@@ -162,8 +246,13 @@
         document.getElementById("vistaForm").style.display = "none";
         document.getElementById("vistaExito").style.display = "block";
       } catch (e) {
-        const expirado = /expired|invalid|otp/i.test(e.message || "");
-        if (expirado) {
+        const repetida = e.code === "same_password" || /different from the old/i.test(e.message || "");
+        const expirado = !repetida && /expired|invalid|otp/i.test(e.message || "");
+        if (repetida) {
+          mostrarError(t("e_misma"));
+          btn.disabled = false;
+          btn.innerText = t("guardar");
+        } else if (expirado) {
           document.getElementById("vistaForm").style.display = "none";
           document.getElementById("vistaInvalido").style.display = "block";
         } else {
