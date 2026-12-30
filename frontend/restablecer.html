@@ -1,0 +1,180 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ClinicOS | Restablecer contraseña</title>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Playfair+Display:wght@500;600;700&display=swap" rel="stylesheet">
+<style>
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    font-family: Arial, sans-serif;
+    background: linear-gradient(135deg, #0f172a, #1e293b);
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 20px;
+  }
+  .card {
+    max-width: 400px;
+    width: 100%;
+    background: #ffffff;
+    border-radius: 18px;
+    padding: 34px 30px;
+    box-shadow: 0 10px 40px rgba(0,0,0,0.25);
+  }
+  h1 { font-size: 19px; color: #1e293b; text-align: center; margin: 0 0 6px; }
+  p.subtitulo { font-size: 13px; color: #64748b; text-align: center; margin: 0 0 24px; }
+  label { font-size: 13px; font-weight: 600; color: #334155; display: block; margin-bottom: 6px; }
+  input {
+    width: 100%;
+    padding: 12px 14px;
+    border-radius: 10px;
+    border: 1px solid #e2e8f0;
+    background: #f8fafc;
+    font-size: 14px;
+    margin-bottom: 16px;
+    color: #1e293b;
+  }
+  button {
+    width: 100%;
+    padding: 14px;
+    border: none;
+    border-radius: 10px;
+    background: linear-gradient(135deg,#c9a96a,#a88a4e);
+    color: #0b1020;
+    font-size: 15px;
+    font-weight: bold;
+    cursor: pointer;
+  }
+  button:disabled { opacity: 0.6; cursor: not-allowed; }
+  #mensajeError { color: #ef4444; font-size: 13px; text-align: center; margin-bottom: 14px; display: none; }
+  #vistaExito, #vistaInvalido { display: none; text-align: center; }
+  .icono { font-size: 44px; margin-bottom: 10px; }
+
+  /* ---- Diseño premium ---- */
+  body { font-family: 'Inter', Arial, sans-serif; background: radial-gradient(900px 560px at 15% 0%,rgba(201,169,106,.16),transparent 60%),radial-gradient(800px 600px at 100% 100%,rgba(40,72,130,.5),transparent 60%),linear-gradient(165deg,#0c1833,#060a14); background-attachment: fixed; -webkit-font-smoothing: antialiased; }
+  .card { background: #fbf8f1; border: 1px solid rgba(201,169,106,.5); box-shadow: 0 40px 80px -30px rgba(0,0,0,.85), 0 0 0 6px rgba(201,169,106,.06); }
+  h1 { font-family: 'Playfair Display',Georgia,'Times New Roman',serif; font-size: 26px; font-weight: 600; color: #0b1020; letter-spacing: -.01em; }
+  #vistaExito h2 { font-family: 'Playfair Display',Georgia,'Times New Roman',serif; color: #0b1020; }
+  label { color: #2a3550; letter-spacing: .02em; }
+  input, select { background: #fff; border: 1px solid #e6dcc6; color: #0b1020; }
+  input:focus, select:focus { border-color: #c9a96a; box-shadow: 0 0 0 3px rgba(201,169,106,.25); background: #fff; }
+  .logo-icon { background: linear-gradient(135deg,#e8d3a0,#b8975a); box-shadow: 0 8px 20px rgba(201,169,106,.4), inset 0 1px 0 rgba(255,255,255,.45); }
+  .logo-icon svg { stroke: #0b1020; }
+  button { background: linear-gradient(180deg,#e0c88c,#b8975a); color: #0b1020; letter-spacing: .03em; box-shadow: 0 12px 26px -10px rgba(168,138,78,.7), inset 0 1px 0 rgba(255,255,255,.45); }
+  button:hover:not(:disabled) { filter: brightness(1.06); }
+</style>
+</head>
+<body>
+  <div class="card">
+    <div id="vistaForm">
+      <h1 data-k="titulo">Crea tu nueva contraseña</h1>
+      <p class="subtitulo" data-k="sub">Escribe una contraseña nueva para entrar a ClinicOS. No cambia nada hasta que toques el botón de abajo.</p>
+      <div id="mensajeError"></div>
+      <label for="pass1" data-k="nueva">Nueva contraseña</label>
+      <input type="password" id="pass1" autocomplete="new-password" data-kph="ph1" placeholder="Mínimo 8 caracteres">
+      <label for="pass2" data-k="confirmar">Confirmar contraseña</label>
+      <input type="password" id="pass2" autocomplete="new-password" data-kph="ph2" placeholder="Repite la contraseña">
+      <button type="button" id="btnGuardar" onclick="guardarContrasena()" data-k="guardar">Guardar contraseña</button>
+    </div>
+
+    <div id="vistaExito">
+      <div class="icono">✅</div>
+      <h1 data-k="exito_t">¡Listo!</h1>
+      <p class="subtitulo" data-k="exito_s">Tu contraseña se cambió. Ya puedes entrar con la nueva.</p>
+      <button type="button" onclick="window.location.href='index.html'" data-k="ir_login">Ir a iniciar sesión</button>
+    </div>
+
+    <div id="vistaInvalido">
+      <div class="icono">⚠️</div>
+      <h1 data-k="inv_t">Este enlace ya no es válido</h1>
+      <p class="subtitulo" data-k="inv_s">Puede que ya lo hayas usado o que haya expirado. Pide uno nuevo desde la pantalla de inicio de sesión.</p>
+      <button type="button" onclick="window.location.href='index.html'" data-k="ir_login">Ir a iniciar sesión</button>
+    </div>
+  </div>
+
+  <script>
+    const SUPABASE_URL = "https://klaygjvawybfksmahbhd.supabase.co";
+    const SUPABASE_ANON_KEY = "sb_publishable_ZoyBvw_JncKIesGmjEpEuA_dSIZZV4Z"; // llave publicable (pública por diseño)
+    const supabaseClient = supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY);
+
+    const T = {
+      es: { titulo: "Crea tu nueva contraseña", sub: "Escribe una contraseña nueva para entrar a ClinicOS. No cambia nada hasta que toques el botón de abajo.", nueva: "Nueva contraseña", confirmar: "Confirmar contraseña", ph1: "Mínimo 8 caracteres", ph2: "Repite la contraseña", guardar: "Guardar contraseña", guardando: "Guardando...", exito_t: "¡Listo!", exito_s: "Tu contraseña se cambió. Ya puedes entrar con la nueva.", ir_login: "Ir a iniciar sesión", inv_t: "Este enlace ya no es válido", inv_s: "Puede que ya lo hayas usado o que haya expirado. Pide uno nuevo desde la pantalla de inicio de sesión.", e_corta: "La contraseña debe tener al menos 8 caracteres.", e_igual: "Las contraseñas no coinciden.", e_link: "Este enlace no es válido.", e_fallo: "No se pudo cambiar la contraseña: " },
+      en: { titulo: "Create your new password", sub: "Enter a new password to sign in to ClinicOS. Nothing changes until you tap the button below.", nueva: "New password", confirmar: "Confirm password", ph1: "At least 8 characters", ph2: "Repeat the password", guardar: "Save password", guardando: "Saving...", exito_t: "All set!", exito_s: "Your password was changed. You can now sign in with the new one.", ir_login: "Go to sign in", inv_t: "This link is no longer valid", inv_s: "You may have already used it, or it may have expired. Request a new one from the sign-in screen.", e_corta: "The password must be at least 8 characters.", e_igual: "The passwords do not match.", e_link: "This link is not valid.", e_fallo: "The password could not be changed: " },
+      fr: { titulo: "Créez votre nouveau mot de passe", sub: "Saisissez un nouveau mot de passe pour vous connecter à ClinicOS. Rien ne change tant que vous n'appuyez pas sur le bouton ci-dessous.", nueva: "Nouveau mot de passe", confirmar: "Confirmer le mot de passe", ph1: "Au moins 8 caractères", ph2: "Répétez le mot de passe", guardar: "Enregistrer le mot de passe", guardando: "Enregistrement...", exito_t: "C'est fait !", exito_s: "Votre mot de passe a été modifié. Vous pouvez vous connecter avec le nouveau.", ir_login: "Aller à la connexion", inv_t: "Ce lien n'est plus valide", inv_s: "Vous l'avez peut-être déjà utilisé, ou il a expiré. Demandez-en un nouveau depuis l'écran de connexion.", e_corta: "Le mot de passe doit contenir au moins 8 caractères.", e_igual: "Les mots de passe ne correspondent pas.", e_link: "Ce lien n'est pas valide.", e_fallo: "Impossible de changer le mot de passe : " }
+    };
+    let lang = "es";
+    try { const g = localStorage.getItem("lang"); if (T[g]) lang = g; } catch (_e) { /* modo privado */ }
+    const t = (k) => (T[lang] && T[lang][k]) || T.es[k] || k;
+
+    function aplicarIdioma() {
+      document.documentElement.lang = lang;
+      document.querySelectorAll("[data-k]").forEach((el) => { el.textContent = t(el.dataset.k); });
+      document.querySelectorAll("[data-kph]").forEach((el) => { el.placeholder = t(el.dataset.kph); });
+    }
+
+    let tokenHash = null;
+
+    function mostrarError(msg) {
+      const el = document.getElementById("mensajeError");
+      el.innerText = msg;
+      el.style.display = "block";
+    }
+
+    // Solo LEE la URL. El enlace NO se consume hasta que la persona toca el botón
+    // (así los antivirus y vistas previas del correo no lo gastan).
+    function leerParametrosURL() {
+      aplicarIdioma();
+      const params = new URLSearchParams(window.location.search);
+      tokenHash = params.get("token_hash");
+      if (!tokenHash) {
+        document.getElementById("vistaForm").style.display = "none";
+        document.getElementById("vistaInvalido").style.display = "block";
+      }
+    }
+
+    async function guardarContrasena() {
+      const pass1 = document.getElementById("pass1").value;
+      const pass2 = document.getElementById("pass2").value;
+      if (!pass1 || pass1.length < 8) { mostrarError(t("e_corta")); return; }
+      if (pass1 !== pass2) { mostrarError(t("e_igual")); return; }
+      if (!tokenHash) { mostrarError(t("e_link")); return; }
+
+      const btn = document.getElementById("btnGuardar");
+      btn.disabled = true;
+      btn.innerText = t("guardando");
+      try {
+        const { error: errorVerificacion } = await supabaseClient.auth.verifyOtp({ token_hash: tokenHash, type: "recovery" });
+        if (errorVerificacion) throw errorVerificacion;
+
+        const { error: errorPassword } = await supabaseClient.auth.updateUser({ password: pass1 });
+        if (errorPassword) throw errorPassword;
+
+        // Se cierra la sesión temporal: la persona entra de nuevo con su contraseña nueva.
+        try { await supabaseClient.auth.signOut(); } catch (_e) { /* no es crítico */ }
+
+        document.getElementById("vistaForm").style.display = "none";
+        document.getElementById("vistaExito").style.display = "block";
+      } catch (e) {
+        const expirado = /expired|invalid|otp/i.test(e.message || "");
+        if (expirado) {
+          document.getElementById("vistaForm").style.display = "none";
+          document.getElementById("vistaInvalido").style.display = "block";
+        } else {
+          mostrarError(t("e_fallo") + (e.message || ""));
+          btn.disabled = false;
+          btn.innerText = t("guardar");
+        }
+      }
+    }
+
+    document.addEventListener("DOMContentLoaded", leerParametrosURL);
+  </script>
+</body>
+</html>
