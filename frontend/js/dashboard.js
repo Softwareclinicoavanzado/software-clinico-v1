@@ -225,8 +225,9 @@ async function cargarWidgetCobros(clinicaID) {
         const cobradoElem = document.getElementById("cobrosCobrado");
         const pendienteElem = document.getElementById("cobrosPendiente");
         const cantidadElem = document.getElementById("cobrosCantidadPendiente");
-        if (cobradoElem) cobradoElem.innerText = `Q${totalCobrado.toFixed(2)}`;
-        if (pendienteElem) pendienteElem.innerText = `Q${totalPendiente.toFixed(2)}`;
+        if (window.Moneda) await Moneda.listo;
+        if (cobradoElem) cobradoElem.innerText = window.Moneda ? Moneda.formato(totalCobrado) : totalCobrado.toFixed(2);
+        if (pendienteElem) pendienteElem.innerText = window.Moneda ? Moneda.formato(totalPendiente) : totalPendiente.toFixed(2);
         if (cantidadElem) cantidadElem.innerText = cantidadPendiente;
 
         widget.style.display = "block";
