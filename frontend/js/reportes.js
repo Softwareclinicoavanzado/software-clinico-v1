@@ -68,6 +68,7 @@ function rangoDelMes(anio, mes) {
 }
 
 async function verReporte() {
+    if (window.Moneda) await Moneda.listo;
     const selMes = document.getElementById("reporteMes");
     const selAnio = document.getElementById("reporteAnio");
     const panel = document.getElementById("panelReporte");
@@ -104,8 +105,8 @@ async function verReporte() {
             [t("reportes_asistieron"), r.asistieron ?? 0],
             [t("reportes_no_shows"), r.no_shows ?? 0],
             [t("reportes_canceladas"), r.canceladas ?? 0],
-            [t("reportes_cobrado"), `Q${Number(r.total_cobrado ?? 0).toFixed(2)}`],
-            [t("reportes_pendiente"), `Q${Number(r.total_pendiente ?? 0).toFixed(2)}`],
+            [t("reportes_cobrado"), Moneda.formato(r.total_cobrado ?? 0)],
+            [t("reportes_pendiente"), Moneda.formato(r.total_pendiente ?? 0)],
             [t("reportes_medico_top"), medicoTexto],
         ];
 
