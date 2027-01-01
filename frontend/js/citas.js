@@ -655,7 +655,7 @@ function filaAgenda(c, paciente) {
 
     if (!cancelada) {
         const pago = (c.tipo_pago === "seguro" ? t("tipo_pago_seguro") : t("tipo_pago_particular")) +
-            ((c.monto && puedeVerMontos) ? " — Q" + Number(c.monto).toFixed(2) : "");
+            ((c.monto && puedeVerMontos) ? " — " + Moneda.formato(c.monto) : "");
         chips.push(chipAgenda("ag-chip-indigo", pago, "cobros"));
         chips.push(c.cobrado
             ? chipAgenda("ag-chip-green", t("cobrado_badge"), "cobros")
@@ -686,7 +686,10 @@ function filaAgenda(c, paciente) {
             "editar", t("editar_cita_btn") || "Editar");
         const cancelar = botonAgenda("ag-btn-danger", "eliminarCita(" + id + ")", "borrar", t("cancelar_cita_btn") || "Cancelar");
         const menu = (c.cobrado ? "" : pagar) + cancelar;
-        acciones = whatsapp + editar +
+        const confirmarBtn = (c.estado === "programada")
+            ? botonAgenda("ag-btn-ok", "confirmarCita(" + id + ")", "ok", t("confirmar_cita_btn"))
+            : "";
+        acciones = confirmarBtn + whatsapp + editar +
             '<details class="ag-more"><summary aria-label="' + escHTML(tl("ag_mas")) + '">⋯</summary><div class="ag-menu">' + menu + "</div></details>";
     }
 
@@ -836,6 +839,7 @@ document.addEventListener("click", function (e) {
 
 // Carga los datos y pinta. Los filtros y pestañas solo repintan (pintarAgenda), sin volver a pedir datos.
 async function render() {
+    if (window.Moneda) await Moneda.listo;
     if (!listaCitas) return;
 
     await archivarCitasVencidas();
@@ -1448,6 +1452,27 @@ async function editarCita(id, pacienteId, fecha, hora, horaFin, motivo) {
     }
 }
 
+async function confirmarCita(id) {
+    try {
+        const { error } = await supabaseClient
+            .from('citas')
+            .update({ estado: 'confirmada' })
+            .eq('id', id)
+            .eq('estado', 'programada');
+
+        if (error) throw error;
+
+        if (typeof registrarAuditoria === "function") {
+            registrarAuditoria("editar", "confirmar_cita", `Cita ${id} confirmada manualmente`);
+        }
+
+        render();
+    } catch (e) {
+        console.error("Error al confirmar cita:", e);
+        alert(t("confirmar_cita_error"));
+    }
+}
+
 async function marcarCobrado(id) {
     try {
         const { error } = await supabaseClient
@@ -1612,3 +1637,14 @@ async function inicializarVistaCitas() {
 }
 
 inicializarVistaCitas();
+
+
+// Muestra la moneda junto al campo "Monto" del formulario de citas
+if (window.Moneda) {
+    const etiquetarMonto = function () {
+        const e = document.getElementById("monedaEtiqueta");
+        if (e && Moneda.codigo()) e.textContent = "· " + Moneda.codigo();
+    };
+    Moneda.listo.then(etiquetarMonto);
+    document.addEventListener("moneda-actualizada", etiquetarMonto);
+}
