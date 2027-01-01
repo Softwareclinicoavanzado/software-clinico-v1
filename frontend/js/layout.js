@@ -153,7 +153,8 @@ function revelarContenido() {
         "lista-espera": "lista_espera",
         "reportes": "reportes",
         "auditoria": "auditoria",
-        "config-pagos": "depositos"
+        "config-pagos": "depositos",
+        "config-moneda": "cobros"
     };
     function revisarAcceso() {
         const requerida = FUNCION_DE_PAGINA[paginaActual()];
@@ -170,7 +171,7 @@ function revelarContenido() {
         es: {
             dashboard: "Dashboard", citas: "Citas", lista_espera: "Lista de espera", pacientes: "Pacientes",
             reportes: "Reportes", config: "Configuración", usuarios: "Usuarios",
-            config_correo: "Recordatorios por correo", config_pagos: "Pagos", auditoria: "Auditoría",
+            config_correo: "Recordatorios por correo", config_pagos: "Pagos", config_moneda: "Moneda", auditoria: "Auditoría",
             logout: "Cerrar sesión", nueva_cita: "Nueva cita", nuevo_paciente: "Agregar paciente",
             funcion_bloqueada: "No incluido en tu plan", desde_plan: "Disponible desde el plan",
             entendido: "Entendido",
@@ -183,7 +184,7 @@ function revelarContenido() {
         en: {
             dashboard: "Dashboard", citas: "Appointments", lista_espera: "Waitlist", pacientes: "Patients",
             reportes: "Reports", config: "Settings", usuarios: "Users",
-            config_correo: "Email reminders", config_pagos: "Payments", auditoria: "Audit log",
+            config_correo: "Email reminders", config_pagos: "Payments", config_moneda: "Currency", auditoria: "Audit log",
             logout: "Log out", nueva_cita: "New appointment", nuevo_paciente: "Add patient",
             funcion_bloqueada: "Not included in your plan", desde_plan: "Available from the plan",
             entendido: "Got it",
@@ -196,7 +197,7 @@ function revelarContenido() {
         fr: {
             dashboard: "Tableau de bord", citas: "Rendez-vous", lista_espera: "Liste d'attente", pacientes: "Patients",
             reportes: "Rapports", config: "Configuration", usuarios: "Utilisateurs",
-            config_correo: "Rappels par e-mail", config_pagos: "Paiements", auditoria: "Audit",
+            config_correo: "Rappels par e-mail", config_pagos: "Paiements", config_moneda: "Devise", auditoria: "Audit",
             logout: "Se déconnecter", nueva_cita: "Nouveau rendez-vous", nuevo_paciente: "Ajouter un patient",
             funcion_bloqueada: "Non inclus dans votre forfait", desde_plan: "Disponible à partir du forfait",
             entendido: "Compris",
@@ -265,6 +266,8 @@ function revelarContenido() {
               onclick: "irUsuarios()", roles: ["admin"] },
             { nav: "config-correo", k: "config_correo", icon: "mail", liId: "liConfigCorreo",
               onclick: "window.location.href='configuracion-correo.html'", roles: ["admin"] },
+            { nav: "config-moneda", k: "config_moneda", icon: "card", liId: "liConfigMoneda",
+              onclick: "window.location.href='config-moneda.html'", funcion: "cobros", roles: ["admin"] },
             { nav: "config-pagos", k: "config_pagos", icon: "card", liId: "liConfigPagos",
               onclick: "window.location.href='config-pagos.html'", funcion: "depositos", roles: ["admin"] },
             { nav: "auditoria", k: "auditoria", icon: "audit", liId: "liAuditoria",
