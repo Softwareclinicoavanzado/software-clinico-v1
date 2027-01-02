@@ -1794,7 +1794,7 @@ input, textarea, select {
 input:hover, textarea:hover, select:hover { border-color: rgba(201,169,106,.35); }
 input:focus, textarea:focus, select:focus { border-color: var(--accent); box-shadow: 0 0 0 3px rgba(201,169,106,.18); background: rgba(6,10,20,.8); }
 label { letter-spacing: .01em; }
-input[type="checkbox"], input[type="radio"] { accent-color: var(--accent); }
+input[type="checkbox"], input[type="radio"], input[type="range"] { accent-color: var(--accent); }
 
 /* Botones */
 button {
