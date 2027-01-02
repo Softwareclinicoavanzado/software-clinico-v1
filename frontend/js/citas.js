@@ -655,7 +655,7 @@ function filaAgenda(c, paciente) {
 
     if (!cancelada) {
         const pago = (c.tipo_pago === "seguro" ? t("tipo_pago_seguro") : t("tipo_pago_particular")) +
-            ((c.monto && puedeVerMontos) ? " — " + Moneda.formato(c.monto) : "");
+            ((c.monto && puedeVerMontos) ? " — " + montoFormateado(c.monto) : "");
         chips.push(chipAgenda("ag-chip-indigo", pago, "cobros"));
         chips.push(c.cobrado
             ? chipAgenda("ag-chip-green", t("cobrado_badge"), "cobros")
@@ -839,7 +839,7 @@ document.addEventListener("click", function (e) {
 
 // Carga los datos y pinta. Los filtros y pestañas solo repintan (pintarAgenda), sin volver a pedir datos.
 async function render() {
-    if (window.Moneda) await Moneda.listo;
+    if (window.Moneda) { try { await Moneda.listo; } catch (_e) { /* se muestra sin símbolo */ } }
     if (!listaCitas) return;
 
     await archivarCitasVencidas();
@@ -1450,6 +1450,13 @@ async function editarCita(id, pacienteId, fecha, hora, horaFin, motivo) {
     } catch (e) {
         console.warn("No se pudo cargar info de pago de la cita:", e);
     }
+}
+
+// Nunca debe dejar la agenda en blanco si moneda.js no cargó: en ese caso muestra solo el número.
+function montoFormateado(valor) {
+    if (window.Moneda && typeof Moneda.formato === "function") return Moneda.formato(valor);
+    const n = Number(valor);
+    return (Number.isFinite(n) ? n : 0).toFixed(2);
 }
 
 async function confirmarCita(id) {
