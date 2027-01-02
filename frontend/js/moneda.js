@@ -39,10 +39,13 @@
         const v = Number.isFinite(n) ? n : 0;
         if (!codigo) return v.toFixed(2);
         try {
+            // Los miles se separan con espacio (3 455.00) y no con coma, para que no se confunda con los decimales.
             return new Intl.NumberFormat(localeActual(), {
                 style: "currency", currency: codigo,
                 currencyDisplay: conCodigo ? "code" : "narrowSymbol"
-            }).format(v);
+            }).formatToParts(v).map(function (parte) {
+                return parte.type === "group" ? "\u00A0" : parte.value;
+            }).join("");
         } catch (_e) {
             return codigo + " " + v.toFixed(2);
         }
