@@ -643,7 +643,7 @@ function filaAgenda(c, paciente) {
 
     // ----- Etiquetas (chips) -----
     const chips = [];
-    if (cancelada) chips.push(chipAgenda("ag-chip-red", t("cita_cancelada_badge")));
+    if (cancelada) chips.push(chipAgenda("ag-chip-red", etiquetaCancelada(c)));
     else if (confirmada) chips.push(chipAgenda("ag-chip-green", t("cita_confirmada_badge")));
     else if (!completada) chips.push(chipAgenda("ag-chip-gray", t("cita_pendiente_badge")));
 
@@ -837,6 +837,31 @@ document.addEventListener("click", function (e) {
     });
 });
 
+// Quién canceló la cita (columna cancelada_por). Si la columna aún no existe o no se puede leer,
+// las citas quedan con la etiqueta neutra "Cancelada" y todo lo demás sigue igual.
+async function completarCanceladaPor(lista) {
+    const canceladas = (lista || []).filter(c => c && c.estado === 'cancelada' && !c.cancelada_por);
+    if (!canceladas.length) return lista;
+    try {
+        const { data, error } = await supabaseClient
+            .from('citas')
+            .select('id, cancelada_por')
+            .eq('clinica_id', clinicaID)
+            .in('id', canceladas.map(c => c.id));
+        if (error || !data) return lista;
+        const mapa = {};
+        data.forEach(x => { mapa[String(x.id)] = x.cancelada_por; });
+        canceladas.forEach(c => { c.cancelada_por = mapa[String(c.id)] || null; });
+    } catch (_e) { /* se queda con la etiqueta neutra */ }
+    return lista;
+}
+
+function etiquetaCancelada(c) {
+    if (c && c.cancelada_por === "clinica") return t("cita_cancelada_clinica_badge");
+    if (c && c.cancelada_por === "paciente") return t("cita_cancelada_badge");
+    return t("cita_cancelada_generica_badge");
+}
+
 // Carga los datos y pinta. Los filtros y pestañas solo repintan (pintarAgenda), sin volver a pedir datos.
 async function render() {
     if (window.Moneda) { try { await Moneda.listo; } catch (_e) { /* se muestra sin símbolo */ } }
@@ -857,6 +882,7 @@ async function render() {
         .select('id, nombre, telefono')
         .eq('clinica_id', clinicaID);
 
+    await completarCanceladaPor(citasCloud);
     agendaCache = { citas: citasCloud || [], pacientes: pacientesData || [] };
     pintarAgenda();
 }
@@ -1062,6 +1088,7 @@ async function cargarCitasDelMes() {
         return;
     }
     calCitasDelMes = citasCloud || [];
+    await completarCanceladaPor(calCitasDelMes);
 
     const { data: pacientesData } = await supabaseClient
         .from('pacientes')
@@ -1177,7 +1204,7 @@ function renderDetalleDiaSeleccionado(citasPorDia) {
                             <div style="display:flex; flex-direction:column; gap:4px; margin-top:4px; align-items:flex-start;">
                                 ${badgeAlergiaHTML(c.paciente_id)}
                                 ${confirmada ? `<div class="appt-today-badge" style="background:rgba(34,197,94,0.15); color:#22c55e; border-color:rgba(34,197,94,0.3);">${t("cita_confirmada_badge")}</div>` : ""}
-                                ${cancelada ? `<div class="appt-today-badge" style="background:rgba(239,68,68,0.18); color:#ef4444; border-color:rgba(239,68,68,0.4); font-weight:bold;">${t("cita_cancelada_badge")}</div>` : ""}
+                                ${cancelada ? `<div class="appt-today-badge" style="background:rgba(239,68,68,0.18); color:#ef4444; border-color:rgba(239,68,68,0.4); font-weight:bold;">${etiquetaCancelada(c)}</div>` : ""}
                                 ${!confirmada && !cancelada ? `<div class="appt-today-badge" style="background:rgba(148,163,184,0.15); color:#94a3b8; border-color:rgba(148,163,184,0.3);">${t("cita_pendiente_badge")}</div>` : ""}
                                 ${!cancelada && c.whatsapp_enviado ? `<div class="appt-today-badge" style="background:rgba(37,211,102,0.15); color:#25d366; border-color:rgba(37,211,102,0.35);">${t("whatsapp_ya_enviado_badge")}</div>` : ""}
                                 ${!cancelada && esCitaManana(c.fecha) && !c.whatsapp_enviado ? `<div class="appt-today-badge" style="background:rgba(245,158,11,0.15); color:#f59e0b; border-color:rgba(245,158,11,0.35);">${t("whatsapp_badge_pendiente")}</div>` : ""}
