@@ -67,6 +67,11 @@ function rangoDelMes(anio, mes) {
     return { inicio, fin };
 }
 
+function montoReporte(valor) {
+    if (window.Moneda && typeof Moneda.formato === "function") return Moneda.formato(valor ?? 0);
+    return Number(valor ?? 0).toFixed(2);
+}
+
 async function verReporte() {
     if (window.Moneda) await Moneda.listo;
     const selMes = document.getElementById("reporteMes");
@@ -105,8 +110,8 @@ async function verReporte() {
             [t("reportes_asistieron"), r.asistieron ?? 0],
             [t("reportes_no_shows"), r.no_shows ?? 0],
             [t("reportes_canceladas"), r.canceladas ?? 0],
-            [t("reportes_cobrado"), Moneda.formato(r.total_cobrado ?? 0)],
-            [t("reportes_pendiente"), Moneda.formato(r.total_pendiente ?? 0)],
+            [t("reportes_cobrado"), montoReporte(r.total_cobrado)],
+            [t("reportes_pendiente"), montoReporte(r.total_pendiente)],
             [t("reportes_medico_top"), medicoTexto],
         ];
 
